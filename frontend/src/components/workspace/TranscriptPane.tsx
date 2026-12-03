@@ -21,7 +21,7 @@ export function TranscriptPane({
   /** Shown when nothing is selected. */
   emptyMessage?: string
 }) {
-  const { visitId, highlight, highlightKey, pasted, highlightLines, clearHighlight } = useSelection()
+  const { visitId, highlight, highlightKey, pasted, pastedKey, highlightLines, clearHighlight } = useSelection()
   const isPasted = visitId === PASTED_TRANSCRIPT_ID
   const visit = useRequest(isPasted ? null : visitId, loadVisit, visitCache)
   const lines = highlight && highlight.visitId === visitId ? highlight.lines : null
@@ -59,7 +59,7 @@ export function TranscriptPane({
         controls={highlightControls}
       >
         {pasted && pasted.turns.length > 0 ? (
-          <TranscriptView turns={pasted.turns} highlightLines={lines} highlightKey={highlightKey} />
+          <TranscriptView key={`pasted-${pastedKey}`} turns={pasted.turns} highlightLines={lines} highlightKey={highlightKey} />
         ) : (
           <EmptyTranscript>This transcript has no lines.</EmptyTranscript>
         )}
@@ -227,10 +227,11 @@ export function TranscriptView({
     const maxScroll = container.scrollHeight - container.clientHeight
     const target = Math.min(maxScroll, Math.max(0, container.scrollTop + offset))
     // Already in place: fully visible and near the middle of the pane, or as close as scrolling gets.
+    // A scroll of under 2px is a no-op that fires no scrollend, so it counts as in place too
+    // (this covers the first and last lines, which can't be scrolled any closer to the centre).
     const inView =
-      top >= box.top + inset &&
-      bottom <= box.bottom - inset &&
-      (Math.abs(offset) < box.height * 0.2 || Math.abs(target - container.scrollTop) < 2)
+      Math.abs(target - container.scrollTop) < 2 ||
+      (top >= box.top + inset && bottom <= box.bottom - inset && Math.abs(offset) < box.height * 0.2)
 
     if (inView || reduce) {
       if (!inView) container.scrollTop = target
@@ -262,8 +263,15 @@ export function TranscriptView({
   const firstCited = highlightLines?.[0]
 
   return (
-    <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto" tabIndex={-1}>
-      <ol aria-label="Transcript lines" className="flex flex-col py-4 pr-6 pl-3">
+    <div
+      ref={scrollRef}
+      role="region"
+      aria-label="Transcript lines"
+      // Focusable so the transcript scrolls with the keyboard (it has no focusable children).
+      tabIndex={0}
+      className="relative min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+    >
+      <ol className="flex flex-col py-4 pr-6 pl-3">
         {turns.map((turn) => {
           const isCited = cited?.has(turn.line) ?? false
           const index = isCited && highlightLines ? highlightLines.indexOf(turn.line) : 0

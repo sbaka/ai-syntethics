@@ -42,6 +42,8 @@ export interface SelectionState {
   highlightKey: number
   /** The transcript shown when `visitId === PASTED_TRANSCRIPT_ID`. */
   pasted: PastedTranscript | null
+  /** Increases on every `showTranscript` call, so a new paste resets the pane's scroll and lit state. */
+  pastedKey: number
 }
 
 export interface SelectionActions {
@@ -64,6 +66,7 @@ const initialState: SelectionState = {
   highlight: null,
   highlightKey: 0,
   pasted: null,
+  pastedKey: 0,
 }
 
 function reducer(state: SelectionState, action: Action): SelectionState {
@@ -92,6 +95,7 @@ function reducer(state: SelectionState, action: Action): SelectionState {
         ...state,
         visitId: PASTED_TRANSCRIPT_ID,
         pasted: action.transcript,
+        pastedKey: state.pastedKey + 1,
         highlight: null,
       }
   }
