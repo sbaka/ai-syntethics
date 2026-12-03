@@ -1,0 +1,11 @@
+{
+  "id": "patient-001",
+  "name": "Maren Ostby",
+  "dob": "1968-04-17",
+  "sex": "F",
+  "problems": [
+    "Type 2 diabetes",
+    "Hypertension",
+    "Hyperlipidaemia"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "visit-03",
+  "date": "2025-09-12",
+  "visit_type": "Follow-up",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Maren, hi, come on in. How was your summer?"
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "Hot. Too hot for Biscuit. We've been walking at six in the morning."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "That's dedication. How's your stomach on the new metformin?"
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "So much better. Night and day. A little gas now and then, but nothing like before."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "Great. And you're getting both doses in?"
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Every day. I keep one bottle next to the coffee maker and one next to the stove."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "That's a good trick. So, your blood work came back, and your A1c is 7.6%."
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "Is that good? It sounds good."
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "It's real progress. You've come down a long way from where we started. Our usual target is under 7%, though, so we're not quite there."
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "So, more medicine?"
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "I think so. You're doing well on the ER, so I'd like to increase the metformin ER to 1000 mg twice a day. I'll send a new prescription for 1000 mg tablets, one with breakfast and one with dinner."
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "Will the stomach problems come back?"
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "You might notice a little more for a week or two. It usually settles. If it doesn't, call me and we'll sort it out."
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "Okay. I can live with a week."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "Now, your blood pressure. Today's reading is still higher than I'd like, and your home log says the same thing."
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "I thought it would keep coming down."
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "It came down at first, but it's leveled off above our goal. I'd like to increase the lisinopril to 20 mg once a day."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "So, double?"
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "Yes, it's a standard next step. Same timing, once a day. Your kidney function and potassium were normal on this blood work, so it's safe to go up."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "Okay. Can I ask you about something else?"
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "Of course."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "My feet. For the last month or so my toes have felt kind of numb. Like when your foot falls asleep, but it never quite wakes up. Mostly at night."
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "Both feet?"
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "Both. The left maybe a little more."
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "Any burning, sharp pains, sores or cuts you didn't notice getting?"
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "Some tingling. No sores that I've seen. But honestly, I don't look at my feet much."
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "Let's look now. Could you take off your shoes and socks? I'm going to touch this thin filament to different spots on the bottom of your feet. Close your eyes and tell me each time you feel it."
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "Okay. Yes. Yes. Was that one?"
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "That was one. And here?"
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "Nothing. I didn't feel that."
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "Okay. You've got reduced feeling on the bottom of both feet, a bit more on the left, which matches what you're describing. Your pulses are good, the skin looks healthy, and there are no sores."
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "Is it from the diabetes?"
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "Most likely it's early nerve damage from diabetes. It's called neuropathy. Bringing your sugar down helps protect the nerves. I'd also like you to see podiatry, the foot specialists, for a full foot exam and advice on shoes and nail care. I'm referring you today for the numbness."
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "A foot doctor. Is it serious?"
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "It's early, and catching it early is the whole point. The main risk with numb feet is getting a blister or a cut and not noticing. So I want you to check your feet every day, especially the bottoms, and don't walk around barefoot."
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "Not even at home?"
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "Slippers at home. And when you walk Biscuit, good supportive shoes and socks without thick seams."
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "My walking shoes are pretty old."
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "Then that's your excuse to get new ones. Podiatry can advise you on that too. They'll call you to schedule."
+    },
+    {
+      "line": 40,
+      "speaker": "Patient",
+      "text": "Okay. That's a lot for one day."
+    },
+    {
+      "line": 41,
+      "speaker": "Clinician",
+      "text": "It is. Let me sum it up. Metformin ER goes up to 1000 mg twice a day. Lisinopril goes up to 20 mg once a day. A referral to podiatry for the numbness in your feet, and daily foot checks starting tonight."
+    },
+    {
+      "line": 42,
+      "speaker": "Patient",
+      "text": "Should I write this down?"
+    },
+    {
+      "line": 43,
+      "speaker": "Clinician",
+      "text": "It'll all be on your printed visit summary. Let's see you back in about six months, with an A1c before that visit."
+    },
+    {
+      "line": 44,
+      "speaker": "Patient",
+      "text": "Six months. And if my stomach acts up with the higher dose, I call."
+    },
+    {
+      "line": 45,
+      "speaker": "Clinician",
+      "text": "Exactly. You're doing really well, Maren. This is the kind of progress I like to see."
+    },
+    {
+      "line": 46,
+      "speaker": "Patient",
+      "text": "Thanks, Dr. Ruiz. See you in the spring."
+    }
+  ]
+}

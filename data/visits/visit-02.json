@@ -1,0 +1,243 @@
+{
+  "id": "visit-02",
+  "date": "2025-06-10",
+  "visit_type": "Follow-up",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Hi Maren, good to see you again. How have the last three months been?"
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "Hi. Mixed, honestly. Some good, some bad."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "Let's hear both. Start with the bad and get it out of the way."
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "The metformin. Glucophage, the pharmacist called it. It's been doing a number on my stomach."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "Tell me what's been happening."
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Cramping, mostly in the afternoons. And loose stools, sometimes two or three times a day. A couple of times I had to leave a meeting."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "That sounds really disruptive. Has it eased at all since you started, or stayed the same?"
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "Maybe a little better than the first month. But it hasn't gone away. I've been tempted to skip the evening dose, I won't lie."
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "I appreciate you telling me. Have you skipped any?"
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "A few, on days I had plans in the evening. Maybe once a week."
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "That's fair. Any vomiting, blood in your stool, or belly pain that wakes you up at night?"
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "No, nothing like that. Just the cramping and running to the bathroom."
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "Okay, that fits with the usual stomach side effects of metformin. Are you taking it with food?"
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "Breakfast, yes. Dinner, sometimes I take it and then don't eat until later."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "That can make it worse. But even with food, some people just don't do well on the regular version. There's an extended-release form, metformin ER, that releases slowly through the day. It's much gentler on the stomach for most people."
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "Is it as strong?"
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "Same medicine, same effect on your sugar. I'd like to switch you to metformin ER 500 mg twice a day, with breakfast and dinner. So the same dose you're on now, just the slow-release version."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "That sounds good. Do I finish the old bottle first?"
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "No, stop the regular tablets as soon as you pick up the ER, and don't take both. Swallow the ER tablets whole, don't split or crush them."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "Whole. Okay."
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "And don't be alarmed if you sometimes see what looks like a tablet in your stool. It's just the empty shell. The medicine has already been absorbed."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "Good to know. I would have panicked."
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "Most people do. Now, what's the good part?"
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "Right! I've been walking Biscuit after dinner almost every night. And I saw the educator, she was lovely."
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "That's great. What did you work on with her?"
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "Plate stuff. Half the plate vegetables, a smaller portion of the starchy things. And she said I can keep baking if I give most of it away."
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "Your coworkers must be thrilled."
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "They are. I'm very popular on Mondays."
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "How's the blood pressure pill going? Any dizziness, any swelling in your ankles?"
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "A little lightheaded the first week, like you said. Fine since then."
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "Good. Any cough with it, or anything else new?"
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "No, nothing."
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "Did you get the cuff from your sister?"
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "I did. I brought my log. Mostly in the 130s on top and the 80s on the bottom."
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "Let me see. Yes, that lines up with today. Your blood pressure here was 138/86. That's a nice improvement from where we started."
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "Is that good enough?"
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "Better, but with diabetes I'd eventually like it under 130 over 80. Let's give the lisinopril more time, keep up the walking, and look at it again at your next visit."
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "Okay. And go easy on the salt, I know."
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "You've been listening to the educator. How about your weight?"
+    },
+    {
+      "line": 40,
+      "speaker": "Patient",
+      "text": "I'm down about four pounds, by my scale at home."
+    },
+    {
+      "line": 41,
+      "speaker": "Clinician",
+      "text": "That's a good start. We didn't do an A1c today. It's only been three months on the medication, and I want things to settle first. We'll check it before your September visit."
+    },
+    {
+      "line": 42,
+      "speaker": "Patient",
+      "text": "September. Okay."
+    },
+    {
+      "line": 43,
+      "speaker": "Clinician",
+      "text": "So the plan: switch from regular metformin to metformin ER 500 mg twice a day with meals, keep the lisinopril the same, and keep up the walks and the home readings. If your stomach is still bad after a few weeks on the ER, call me."
+    },
+    {
+      "line": 44,
+      "speaker": "Patient",
+      "text": "I will. Thank you. I was worried you'd tell me to just tough it out."
+    },
+    {
+      "line": 45,
+      "speaker": "Clinician",
+      "text": "No. A medicine you can't take isn't helping you. We'll find something that works."
+    },
+    {
+      "line": 46,
+      "speaker": "Patient",
+      "text": "Thanks, Dr. Ruiz."
+    },
+    {
+      "line": 47,
+      "speaker": "Clinician",
+      "text": "See you in September. Enjoy the walks."
+    }
+  ]
+}

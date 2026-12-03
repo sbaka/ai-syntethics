@@ -1,0 +1,203 @@
+{
+  "id": "visit-06",
+  "date": "2026-08-05",
+  "visit_type": "Follow-up",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Maren, hello! How's the summer treating you?"
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "Better than last summer. I found a shady trail for Biscuit, so we can walk later in the morning now."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "Smart. How's the cough?"
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "Gone. It took about three weeks after the switch. I'm sleeping through the night again."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "Wonderful. Any side effects from the new blood pressure pill or the cholesterol pill?"
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Nothing. I kept waiting for the leg aches my dad had, and they never came."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "Great. Let's go through your numbers, then. Your A1c came back at 6.8%."
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "Under seven!"
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "Under seven. That's our target. You were well above that when we first met, so that's a big change in a year and a half."
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "I'm actually proud of that."
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "You should be. And your blood pressure today is 128/80. That's right where we want it."
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "My home readings have been about the same."
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "Good, that's reassuring. Have you had any lightheadedness, or felt faint standing up?"
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "No, nothing like that."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "Okay. I also have the podiatry report now. Let me read you the main points."
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "Please. I wasn't sure what they made of it."
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "They found reduced sensation on the filament test in both feet, a bit worse on the left, which matches what we found here. Good pulses in both feet, no ulcers, and no calluses that worried them. They trimmed your nails, said your shoes are a good fit, and want you to keep checking your feet every day and see them once a year."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "Once a year. Okay. The numbness is still about the same."
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "Stable is what we're hoping for. Keeping your sugar where it is now is the best thing you can do for those nerves."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "That's good to know."
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "For your medications, I don't want to change anything. Continue the metformin ER, the losartan and the atorvastatin, exactly as you're taking them now."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "No changes! That's a first."
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "It is a first. You've earned it."
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "So is that everything?"
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "One more thing. With diabetes you need a yearly eye exam to check the retina, the back of the eye, for any changes from diabetes. Have you had one of those?"
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "I don't think so. I had my glasses checked a couple of years ago."
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "That's a different exam. For this one they put in drops to dilate your pupils and look at the retina directly. I'm going to refer you to the eye clinic for a retinal exam."
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "Does it hurt?"
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "Not at all. The drops sting for a second, and your vision will be blurry and bright for a few hours afterward, so bring sunglasses and have someone drive you home."
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "My sister can take me. I still owe her for the blood pressure cuff anyway. I'll buy her lunch."
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "That sounds like a fair trade. The eye clinic will call you to set up a time."
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "Okay. Anything I should do before then?"
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "Just keep doing what you're doing. The walks, the food changes, the daily foot checks."
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "Biscuit has lost weight too, you know. The vet was impressed."
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "The whole household's healthier. Tell Biscuit I said well done."
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "I will. She'll be insufferable."
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "So the plan: continue all your current medicines, see podiatry once a year, get the retinal exam at the eye clinic, and I'll see you in six months with an A1c before that visit."
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "Sounds good. Thank you, Dr. Ruiz. Really, for all of it."
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "It's been a pleasure, Maren. You did the hard part. See you in the winter."
+    }
+  ]
+}

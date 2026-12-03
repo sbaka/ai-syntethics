@@ -1,0 +1,218 @@
+{
+  "id": "visit-04",
+  "date": "2025-12-02",
+  "visit_type": "Acute",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Hi Maren. Sorry you're not feeling well. What's going on?"
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "My throat. It started on Saturday and it feels like swallowing glass."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "Ouch. Have you had a fever?"
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "I felt hot last night. I took my temperature and it was 100.6."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "Here it's 99.8, so a little warm. Any runny nose or cough?"
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Stuffy nose. No cough, really. Just the throat."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "Is anyone sick at home or at work?"
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "Half my office. There's something going around."
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "Any trouble breathing, drooling, or trouble opening your mouth all the way?"
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "No. It just hurts."
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "Okay. Let me take a look. Open wide and say ah."
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "Ahh."
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "Your throat is red and your tonsils are a little swollen, but I don't see any pus. The glands in your neck are a bit tender. Ears look fine, and your lungs are clear."
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "Is it strep? My niece had strep last month."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "Good question, so let's test for it. We'll do a rapid strep swab. It takes about ten minutes. It's a quick swab at the back of your throat, and you'll probably gag a little."
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "Wonderful. Okay, go ahead."
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "All done. Sit tight, I'll be back with the result."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "Thanks."
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "Okay, Maren, your rapid strep test is negative."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "So no antibiotics?"
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "Right, no antibiotics. A negative strep test, a stuffy nose, half your office sick: this looks like a viral sore throat. Antibiotics don't do anything against a virus, and with your history I'd want a clear reason before prescribing one."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "Fair enough. I'd rather avoid them anyway."
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "Supportive care is what helps here. Rest, plenty of fluids, warm salt water gargles, throat lozenges. Acetaminophen for the pain and the fever."
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "Can I take ibuprofen instead? It works better for me."
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "A few days of ibuprofen with food is okay, but keep it short because of your blood pressure. Try acetaminophen first."
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "Okay. What about honey? My grandmother swore by honey in tea."
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "Honey in tea is fine and it does soothe. Just remember it counts toward your sugar."
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "Ugh, everything counts."
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "A spoonful is fine. When you're sick your sugars can run higher anyway. Keep taking your diabetes and blood pressure medicines as usual, unless you can't keep food or fluids down."
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "And if I can't eat?"
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "If you're not eating or drinking, or you're vomiting, hold the metformin and call us. That's a sick-day rule worth remembering."
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "Okay. How long will this last?"
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "Most viral sore throats get better in about a week. Come back if you have a fever over 101 for more than three days, trouble swallowing liquids, trouble breathing, or if it's not improving after a week."
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "Can I go to work?"
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "Stay home until you've been fever-free for a full day. I'll write you a note."
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "Thank you. My boss will be glad I'm not spreading it around."
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "While you're here, how are the feet? Did podiatry call you?"
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "They did. The first opening was in February, so I took it. The new shoes are helping, though."
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "Good. Keep up the daily checks in the meantime."
+    },
+    {
+      "line": 40,
+      "speaker": "Patient",
+      "text": "I will. Every night before bed."
+    },
+    {
+      "line": 41,
+      "speaker": "Clinician",
+      "text": "Feel better, Maren. Rest up, and call us if anything changes."
+    },
+    {
+      "line": 42,
+      "speaker": "Patient",
+      "text": "Thanks, Dr. Ruiz."
+    }
+  ]
+}

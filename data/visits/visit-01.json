@@ -1,0 +1,283 @@
+{
+  "id": "visit-01",
+  "date": "2025-03-04",
+  "visit_type": "New patient",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Good morning, you must be Maren. I'm Dr. Lena Ruiz. Come on in, have a seat wherever's comfortable."
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "Morning. Thanks. Sorry I'm a few minutes late, the parking here is something else."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "Oh, don't worry about it, everyone says that about our lot. Did you end up on the top level?"
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "All the way up. I got my steps in, at least."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "That counts. So this is our first visit together. What brings you in, and what would you like to get out of today?"
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Well, I moved here in the fall and I haven't had a regular doctor since. My old doctor told me last year my sugar was creeping up and I should keep an eye on it. And honestly, I didn't."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "That's really common, especially with a move in the middle of it. Did they ever give you a diagnosis, or put you on anything?"
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "They used the word prediabetes, I think. No medication. They said to cut back on bread, which, I live alone and I bake, so."
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "That's a hard ask. Have you noticed anything lately, like being more thirsty, getting up at night to pee, blurry vision?"
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "Now that you mention it, I'm up once or twice a night. And I carry a water bottle everywhere. I thought that was just me being healthy."
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "It could be part of it, but together those can be signs of higher sugar. Any change in your weight?"
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "If anything I've put some on since the move. Maybe ten pounds. A lot of takeout while I was unpacking."
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "Got it. Anyone in your family with diabetes or blood pressure problems?"
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "My mother had diabetes, she was diagnosed in her sixties. And my dad had high blood pressure, he was on pills for it for years."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "Okay, that's helpful. So we did a fingerstick A1c when you checked in today. Do you know what an A1c is?"
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "Sort of. It's like an average?"
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "Exactly, it's roughly your average blood sugar over the last two to three months. Yours came back at 8.4%. Anything at 6.5% or above is in the diabetes range, so this tells us you have type 2 diabetes, not prediabetes anymore."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "Oh. Okay. I kind of figured, but hearing it out loud is different."
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "It is. And I want to say up front, this is very manageable. Plenty of people bring that number down a long way with medication and some changes at home."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "Okay. What else? The nurse had a look on her face when she took my blood pressure."
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "She did mention it. Your blood pressure was 148/92 today. I rechecked it myself a few minutes ago and it was about the same. That's high, and with diabetes we want it lower than we would for most people."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "I was nervous about coming in. Could that be why?"
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "Nerves can bump it up a little, sure. But it was high on two readings, and the records from your old doctor show it running on the high side too. I'd call that hypertension, and I think we should treat it."
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "My dad was on something for his. I don't remember the name."
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "There are a lot of options. Before we talk about medications, do you have any allergies to medicines?"
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "Penicillin. I broke out in hives all over when I was a teenager. I've stayed away from it ever since."
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "Hives with penicillin. I'll put that in your chart so it's flagged for everyone. Anything else, food allergies, latex?"
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "No, just that one."
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "Good. What do you take at the moment, including over-the-counter things or supplements?"
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "A multivitamin. And ibuprofen now and then for my knee."
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "Okay. Try to keep the ibuprofen occasional rather than daily. It can push blood pressure up, and it's hard on the kidneys over time."
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "Noted. My knee won't love that."
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "We can look at the knee another time if it keeps bothering you. So, for the sugar, I'd like to start metformin. It's the usual first medicine for type 2 diabetes, it's been around for decades, and on its own it doesn't cause low blood sugar."
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "Okay. Any side effects I should know about?"
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "The main one is stomach upset: some nausea, loose stools, gas. It usually settles within a few weeks, and taking it with food helps a lot. We'll start at 500 mg twice a day, with breakfast and with dinner."
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "500 mg twice a day with meals. Okay."
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "For the blood pressure, I'd like to start lisinopril 10 mg once a day. It lowers blood pressure and it also protects the kidneys, which matters a lot with diabetes."
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "Is it okay to take them both in the morning?"
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "The lisinopril, yes, any time of day, just keep it consistent. The metformin goes with breakfast and dinner. Some people feel a bit lightheaded when they start lisinopril, so stand up slowly for the first few days."
+    },
+    {
+      "line": 40,
+      "speaker": "Patient",
+      "text": "Stand up slowly. Got it. Should I be checking my sugar at home?"
+    },
+    {
+      "line": 41,
+      "speaker": "Clinician",
+      "text": "With metformin alone you don't need to check it every day. A home blood pressure cuff would really help us, though. A few readings a week, written down."
+    },
+    {
+      "line": 42,
+      "speaker": "Patient",
+      "text": "I can do that. My sister has one she never uses. I'll borrow it."
+    },
+    {
+      "line": 43,
+      "speaker": "Clinician",
+      "text": "Perfect. On the food side, I'm going to refer you to our diabetes educator. She's great, and she won't tell you to give up baking."
+    },
+    {
+      "line": 44,
+      "speaker": "Patient",
+      "text": "Thank you. That's what I was dreading."
+    },
+    {
+      "line": 45,
+      "speaker": "Clinician",
+      "text": "Smaller portions and a few swaps go a long way. Even a twenty-minute walk after dinner helps with the sugar."
+    },
+    {
+      "line": 46,
+      "speaker": "Patient",
+      "text": "I have a dog who would be thrilled with that plan."
+    },
+    {
+      "line": 47,
+      "speaker": "Clinician",
+      "text": "Then the dog's on the care team. What's their name?"
+    },
+    {
+      "line": 48,
+      "speaker": "Patient",
+      "text": "Biscuit. Which, yes, I know, given the conversation."
+    },
+    {
+      "line": 49,
+      "speaker": "Clinician",
+      "text": "Very fitting. So, to recap: you have type 2 diabetes with an A1c of 8.4%, and high blood pressure. We're starting metformin 500 mg twice a day with meals, and lisinopril 10 mg once a day."
+    },
+    {
+      "line": 50,
+      "speaker": "Patient",
+      "text": "And when do I come back?"
+    },
+    {
+      "line": 51,
+      "speaker": "Clinician",
+      "text": "In about three months, to see how you're doing on the medicines. We'll recheck the A1c a bit later than that, once the metformin has had time to work."
+    },
+    {
+      "line": 52,
+      "speaker": "Patient",
+      "text": "And if the stomach thing is bad?"
+    },
+    {
+      "line": 53,
+      "speaker": "Clinician",
+      "text": "Call us. Please don't just stop it quietly. There are ways around it."
+    },
+    {
+      "line": 54,
+      "speaker": "Patient",
+      "text": "Okay. Thank you. This was less scary than I thought it would be."
+    },
+    {
+      "line": 55,
+      "speaker": "Clinician",
+      "text": "I'm glad. It was nice to meet you, Maren. Say hi to Biscuit for me."
+    }
+  ]
+}

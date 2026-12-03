@@ -1,0 +1,233 @@
+{
+  "id": "visit-05",
+  "date": "2026-03-18",
+  "visit_type": "Follow-up",
+  "clinician": "Dr. Lena Ruiz",
+  "turns": [
+    {
+      "line": 1,
+      "speaker": "Clinician",
+      "text": "Hi Maren, nice to see you. I hope you're feeling better than the last time you were here."
+    },
+    {
+      "line": 2,
+      "speaker": "Patient",
+      "text": "Much better. That sore throat took about a week, like you said."
+    },
+    {
+      "line": 3,
+      "speaker": "Clinician",
+      "text": "Good. What's on your mind today?"
+    },
+    {
+      "line": 4,
+      "speaker": "Patient",
+      "text": "This cough. It's driving me crazy. It's been going on for a couple of months."
+    },
+    {
+      "line": 5,
+      "speaker": "Clinician",
+      "text": "Tell me about it. Is it dry, or are you bringing anything up?"
+    },
+    {
+      "line": 6,
+      "speaker": "Patient",
+      "text": "Dry. Tickly. Worse at night, and when I talk a lot. My coworkers keep offering me lozenges."
+    },
+    {
+      "line": 7,
+      "speaker": "Clinician",
+      "text": "Did it start with the sore throat?"
+    },
+    {
+      "line": 8,
+      "speaker": "Patient",
+      "text": "That's what I thought at first, that it was left over. But the throat got better and then a few weeks later this tickle showed up, and it never went away."
+    },
+    {
+      "line": 9,
+      "speaker": "Clinician",
+      "text": "Any fever, shortness of breath, wheezing, heartburn, or a drip at the back of your throat?"
+    },
+    {
+      "line": 10,
+      "speaker": "Patient",
+      "text": "No fever. No trouble breathing. Maybe a bit of heartburn now and then, but no more than usual."
+    },
+    {
+      "line": 11,
+      "speaker": "Clinician",
+      "text": "Let me listen. Deep breaths for me. Your lungs sound clear, and your throat looks normal today."
+    },
+    {
+      "line": 12,
+      "speaker": "Patient",
+      "text": "So what is it?"
+    },
+    {
+      "line": 13,
+      "speaker": "Clinician",
+      "text": "I think this is most likely from your lisinopril. A dry, tickly cough is a known side effect of that kind of blood pressure medicine. It can start months into treatment, and it's more likely after a dose increase like the one we made in September."
+    },
+    {
+      "line": 14,
+      "speaker": "Patient",
+      "text": "Really? I've been on it for a year."
+    },
+    {
+      "line": 15,
+      "speaker": "Clinician",
+      "text": "It can show up at any point. The good news is there's a closely related medicine that doesn't cause the cough: losartan. I'd like to stop the lisinopril and switch you to losartan 50 mg once a day."
+    },
+    {
+      "line": 16,
+      "speaker": "Patient",
+      "text": "Just stop the lisinopril? No tapering?"
+    },
+    {
+      "line": 17,
+      "speaker": "Clinician",
+      "text": "No taper needed. Take your last lisinopril today and start the losartan tomorrow. The cough should fade over a few weeks, sometimes up to a month."
+    },
+    {
+      "line": 18,
+      "speaker": "Patient",
+      "text": "A month. Okay. If I can sleep through the night again I'll be happy."
+    },
+    {
+      "line": 19,
+      "speaker": "Clinician",
+      "text": "Your blood pressure was in a good range today, so this switch is about the cough, not about control."
+    },
+    {
+      "line": 20,
+      "speaker": "Patient",
+      "text": "Good. What about the blood work?"
+    },
+    {
+      "line": 21,
+      "speaker": "Clinician",
+      "text": "Your A1c came back at 7.1%."
+    },
+    {
+      "line": 22,
+      "speaker": "Patient",
+      "text": "Oh! It's still going down."
+    },
+    {
+      "line": 23,
+      "speaker": "Clinician",
+      "text": "It is. You're nearly at our goal of under 7%. Your hard work is showing. Let's keep the metformin ER exactly as it is."
+    },
+    {
+      "line": 24,
+      "speaker": "Patient",
+      "text": "It's the walks. And I bake about half as much as I used to."
+    },
+    {
+      "line": 25,
+      "speaker": "Clinician",
+      "text": "It shows. Your cholesterol panel was in this blood work too. Your LDL, the bad cholesterol, is 142."
+    },
+    {
+      "line": 26,
+      "speaker": "Patient",
+      "text": "Is that high?"
+    },
+    {
+      "line": 27,
+      "speaker": "Clinician",
+      "text": "For someone with diabetes, yes. With diabetes we recommend a cholesterol medicine called a statin for most people your age anyway, and at 142 it's clearly time. I'd like to start atorvastatin 20 mg once a day."
+    },
+    {
+      "line": 28,
+      "speaker": "Patient",
+      "text": "Another pill. My dad was on a statin and his legs ached."
+    },
+    {
+      "line": 29,
+      "speaker": "Clinician",
+      "text": "Muscle aches can happen, but most people don't get them. If you notice new aches in your thighs or shoulders that don't go away, tell me and we'll adjust. You can take it any time of day."
+    },
+    {
+      "line": 30,
+      "speaker": "Patient",
+      "text": "Then with the losartan in the morning, I guess."
+    },
+    {
+      "line": 31,
+      "speaker": "Clinician",
+      "text": "That works. So the metformin ER with breakfast and dinner, and the losartan and atorvastatin in the morning."
+    },
+    {
+      "line": 32,
+      "speaker": "Patient",
+      "text": "Pill organizer time."
+    },
+    {
+      "line": 33,
+      "speaker": "Clinician",
+      "text": "I'd recommend it. It makes the mornings easier."
+    },
+    {
+      "line": 34,
+      "speaker": "Patient",
+      "text": "Oh, and I saw the foot doctor in February."
+    },
+    {
+      "line": 35,
+      "speaker": "Clinician",
+      "text": "How did that go?"
+    },
+    {
+      "line": 36,
+      "speaker": "Patient",
+      "text": "Fine, I think. They poked at my feet a lot, trimmed my nails, and told me my new shoes were good."
+    },
+    {
+      "line": 37,
+      "speaker": "Clinician",
+      "text": "I haven't seen their report yet. It may still be on its way. I'll look out for it and we'll go through it next time."
+    },
+    {
+      "line": 38,
+      "speaker": "Patient",
+      "text": "Okay. The numbness is about the same. Not worse."
+    },
+    {
+      "line": 39,
+      "speaker": "Clinician",
+      "text": "That's good to hear. Keep up the daily foot checks."
+    },
+    {
+      "line": 40,
+      "speaker": "Patient",
+      "text": "Every night. Biscuit supervises."
+    },
+    {
+      "line": 41,
+      "speaker": "Clinician",
+      "text": "Of course she does. So, to recap: stop the lisinopril and start losartan 50 mg once a day because of the cough. Start atorvastatin 20 mg once a day for your LDL of 142. Your A1c is 7.1%, so the metformin ER stays the same."
+    },
+    {
+      "line": 42,
+      "speaker": "Patient",
+      "text": "Got it. When do you want to see me?"
+    },
+    {
+      "line": 43,
+      "speaker": "Clinician",
+      "text": "In about five months, with blood work before the visit. Call sooner if the cough isn't fading in a month, or if the atorvastatin gives you muscle aches."
+    },
+    {
+      "line": 44,
+      "speaker": "Patient",
+      "text": "Will do. Thanks, Dr. Ruiz."
+    },
+    {
+      "line": 45,
+      "speaker": "Clinician",
+      "text": "Take care, Maren. Enjoy the spring."
+    }
+  ]
+}
