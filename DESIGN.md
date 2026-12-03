@@ -21,9 +21,10 @@ colors:
   panel-ink-muted: "oklch(0.82 0.025 212)"
   wayfinding-yellow: "oklch(0.87 0.15 93)"
   wayfinding-ink: "oklch(0.27 0.045 75)"
-  cite-wash: "oklch(0.968 0.055 96)"
-  cite-wash-strong: "oklch(0.93 0.1 95)"
+  cite-wash: "oklch(0.945 0.075 95)"
+  cite-wash-strong: "oklch(0.92 0.11 95)"
   cite-edge: "oklch(0.78 0.13 88)"
+  cite-mark: "oklch(0.66 0.13 80)"
   draft-field: "oklch(0.94 0.018 212)"
   pass-green: "oklch(0.48 0.11 158)"
   pass-wash: "oklch(0.955 0.035 158)"
@@ -134,6 +135,9 @@ components:
     backgroundColor: "{colors.wayfinding-yellow}"
     textColor: "{colors.wayfinding-ink}"
     rounded: "{rounded.xs}"
+  transcript-margin-mark:
+    backgroundColor: "{colors.cite-mark}"
+    width: "3px"
 ---
 
 # Design System: Clinical Notes Assistant
@@ -171,8 +175,8 @@ The strategy is **restrained with a committed shell**: the rail carries the sign
 strength, the work panes stay cool and quiet, and colour elsewhere only does jobs: action,
 selection, the citation, and pass/fail state. All values are OKLCH in `frontend/src/index.css`.
 Every text pair is AA or better (most are AAA). Measured: ink on paper 15.7:1, muted ink on paper
-6.5:1, citation ink on yellow 10.2:1, ink on the strong wash 13.4:1, rail muted text 7.5:1,
-control edge 3.2:1.
+6.5:1, citation ink on yellow 10.2:1, ink on the resting wash 14.0:1, ink on the strong wash 13.0:1,
+rail muted text 7.5:1, control edge 3.2:1, cite mark on card white 3.2:1.
 
 ### Primary
 - **Signage Teal** (`oklch(0.42 0.075 212)`, ≈ #005765): primary buttons, links, active tab
@@ -183,10 +187,14 @@ control edge 3.2:1.
 
 ### Secondary
 - **Wayfinding Yellow** (`oklch(0.87 0.15 93)`, ≈ #f6d14f): lit line-number plaques. Its washes:
-  **Cite Wash** (`oklch(0.968 0.055 96)`) for cited line text at rest and citation tags,
-  **Cite Wash Strong** (`oklch(0.93 0.1 95)`) only during the arrival animation, and **Cite Edge**
+  **Cite Wash** (`oklch(0.945 0.075 95)`) for cited line text at rest and citation tags,
+  **Cite Wash Strong** (`oklch(0.92 0.11 95)`) only during the arrival animation, and **Cite Edge**
   (`oklch(0.78 0.13 88)`) for tag borders. Text on any of them is **Wayfinding Ink**
   (`oklch(0.27 0.045 75)`) or the normal ink.
+- **Cite Mark** (`oklch(0.66 0.13 80)`, a deep ochre in the same family): the 3px margin mark
+  beside cited transcript rows. A wash light enough to read text on can't reach 3:1 against white
+  (the resting wash is 1.17:1), so the mark carries the non-text contrast (3.2:1 on Card White) and
+  the highlight still reads on a bright monitor.
 
 ### Tertiary
 State colours, used only where they carry meaning:
@@ -243,17 +251,26 @@ DATA). It is never a kicker or eyebrow above a heading.
 ## Layout
 
 The workspace: **rail | centre | transcript**, then a footer strip.
-- Rail: 240px (`w-60`), Panel Teal, full height. Patient summary, then the visits list.
+- Rail: 240px (`w-60`), Panel Teal, full height. Product name, then the patient summary (SYNTHETIC
+  DATA tag, name, born/sex/ID, problems), then the visits list, newest first.
+- Pane headers share one 56px band (`h-14`) with a Hairline bottom seam: the rail's product name,
+  the centre tab bar and the transcript header line up across the screen.
 - Centre and transcript panes: shadcn `ResizablePanelGroup`, divided by a 1px Hairline seam
   (the handle), not by gaps or shadows. The transcript pane is Card White, the centre is Cool Paper.
+  Defaults: centre 56%, transcript 44%; minimums 380px and 340px.
 - Footer: one line, `text-xs`, Hairline top border: SYNTHETIC DATA tag · "Drafts require clinician
   review" · the verbatim out-of-scope line.
 - Spacing: Tailwind's 4px grid. Groups use 8px (`gap-2`); stacked blocks use 16–24px (`gap-4`–`gap-6`);
   pane padding is 24–40px (`px-6`–`px-10`). Leave more space above a heading than below it.
 - Transcript rows are a fixed two-column grid: `grid-cols-[2.75rem_1fr]`. The number column is
   right-aligned tabular mono, and highlighting never changes its width (**The Fixed Cell Rule**).
-- Desktop first (the use scene is a desk). Below 1024px the transcript pane stacks under the centre;
-  the rail stays.
+- Desktop first (the use scene is a desk). Below 1024px the transcript pane stacks under the centre
+  (the panel group turns vertical); the rail stays.
+- Loading: `Skeleton` blocks shaped like the content (rail rows on Panel Raised, transcript lines
+  with a number cell). Backend down: a calm block with an unplug icon, "Can't reach the backend",
+  the start command and an outline Retry button, in the rail; the transcript pane says
+  "Transcripts appear here once the record loads." No red: an offline local server is not a fault in
+  the record.
 
 ## Elevation & Depth
 
@@ -303,24 +320,33 @@ shadcn `Input` / `Textarea`: Control Edge border (3.2:1), md radius, Focus Teal 
 ### Navigation
 Rail: the visits list. The selected visit is a Cool Paper plaque on the teal panel, with Panel Teal
 text; the others are Panel Ink Muted, and hover is Panel Raised. Centre: shadcn `Tabs` for Ask |
-Draft note | Eval.
+Draft note | Evaluation (the line variant: a Signage Teal underline marks the active tab).
 
 ### Cited transcript line (signature component)
-Markup: a row with `data-cited`, holding a `.cite-number` cell and a `.cite-text` cell (both
-classes are defined in `index.css`):
+Built as `TranscriptView` in `frontend/src/components/workspace/TranscriptPane.tsx`; reuse it rather
+than re-creating the markup. A `.cite-row` with `data-cited`, holding a `.cite-number` cell and a
+`.cite-text` cell (all three classes are defined in `index.css`):
 ```tsx
-<li data-cited="arriving" style={{ "--cite-index": i }} className="grid grid-cols-[2.75rem_1fr] items-baseline gap-x-2 px-2">
+<li data-cited="arriving" style={{ "--cite-index": i }} className="cite-row grid grid-cols-[2.75rem_1fr] items-baseline gap-x-2">
   <span className="cite-number justify-self-end px-1.5 py-0.5">{line}</span>
   <p className="cite-text text-reading rounded-xs px-2 py-1">…</p>
 </li>
 ```
-- `data-cited="lit"`: highlighted, static (cited lines already in view, hover previews).
-- `data-cited="arriving"`: the arrival. The line-number plaque fills yellow (120ms). The wash
-  draws top-down at Cite Wash Strong (240ms, ease-out-quart), staggered 40ms per line via
-  `--cite-index`, then settles to Cite Wash over 1200ms. To replay it, remount the rows (change a `key`).
-- Order of events when a citation is opened: select the visit, scroll the first cited line to the
-  centre of the pane (`scrollIntoView({ block: "center" })`, smooth unless reduced motion),
-  then set `arriving`.
+- **Margin mark:** `.cite-row::before` is a square 3px Cite Mark bar at the row's leading edge,
+  in the gutter beside the number column. Rows have no vertical gap, so adjacent cited lines form
+  one continuous mark. It sits on a square row, not on a rounded box, and it never appears without
+  the plaque and wash.
+- `data-cited="lit"`: highlighted, static (reduced motion, hover previews).
+- `data-cited="arriving"`: the arrival. The line-number plaque fills yellow (120ms). The margin
+  mark grows top-down and the wash draws top-down at Cite Wash Strong (240ms, ease-out-quart),
+  staggered 40ms per line via `--cite-index`, then the wash settles to Cite Wash over 1200ms. To
+  replay it, remount the rows (change a `key`).
+- Clearing: removing `data-cited` from a row that stays mounted fades the wash and retracts the
+  mark (200ms).
+- Order of events when a citation is opened: select the visit, scroll the cited range to the
+  centre of the pane (smooth unless reduced motion; a range taller than the pane aligns its first
+  line near the top; a range already near the middle doesn't scroll), wait for `scrollend`, then
+  set `arriving`.
 - `prefers-reduced-motion`: no draw and no settle; the lines are simply lit.
 - Colour is never the only signal: the line-number plaque also turns bold, and screen readers get
   `aria-current="location"` on the first cited line (set this in the transcript view).
@@ -346,6 +372,7 @@ content. Skeletons (`Skeleton`) mark loading regions; spinners only appear insid
 - **Don't** use purple gradients, glassmorphism, emoji, gradient text, or a dark theme.
 - **Don't** use yellow or amber for warnings, or red or amber on DRAFT.
 - **Don't** put kickers or eyebrows above headings, or section numbers.
-- **Don't** add pane shadows, nested cards, or a coloured bar down one side of a rounded box.
+- **Don't** add pane shadows, nested cards, or a coloured bar down one side of a rounded box. (The
+  transcript's margin mark is a gutter rule beside square rows, not a box accent.)
 - **Don't** use pill-shaped badges; plaques use the xs radius.
 - **Don't** animate page loads or content entrances; the citation arrival is the one authored moment.

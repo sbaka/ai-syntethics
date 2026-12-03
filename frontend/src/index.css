@@ -83,6 +83,7 @@
   --color-cite-foreground: var(--cite-foreground);
   --color-cite-wash: var(--cite-wash);
   --color-cite-edge: var(--cite-edge);
+  --color-cite-mark: var(--cite-mark);
   --color-draft: var(--draft);
   --color-draft-foreground: var(--draft-foreground);
   --color-draft-muted: var(--draft-muted);
@@ -144,9 +145,11 @@
   /* Wayfinding yellow: citations, and nothing else. */
   --cite: oklch(0.87 0.15 93);
   --cite-foreground: oklch(0.27 0.045 75);
-  --cite-wash: oklch(0.968 0.055 96);
-  --cite-wash-strong: oklch(0.93 0.1 95);
+  --cite-wash: oklch(0.945 0.075 95);
+  --cite-wash-strong: oklch(0.92 0.11 95);
   --cite-edge: oklch(0.78 0.13 88);
+  /* Margin mark beside cited rows: 3.2:1 against card white, so the highlight holds on bright screens. */
+  --cite-mark: oklch(0.66 0.13 80);
 
   /* DRAFT plaque: prominent through fill and weight, calm through hue. */
   --draft: oklch(0.31 0.05 216);
@@ -209,6 +212,21 @@
  * data-cited="lit" for lines that stay highlighted without replaying the arrival.
  */
 @layer components {
+  .cite-row {
+    position: relative;
+  }
+  /* The margin mark: a square bar in the row gutter, continuous across adjacent cited rows. */
+  .cite-row::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background-color: var(--cite-mark);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--duration-state) var(--ease-out-quart);
+  }
   .cite-number {
     @apply rounded-xs font-mono text-xs text-muted-foreground tabular-nums;
     transition:
@@ -219,6 +237,13 @@
     background-image: linear-gradient(var(--cite-tint), var(--cite-tint));
     background-repeat: no-repeat;
     background-size: 100% 0%;
+    /* Lets a cleared line fade out instead of snapping off. */
+    transition:
+      --cite-tint var(--duration-state) var(--ease-out-quart),
+      background-size var(--duration-state) var(--ease-out-quart);
+  }
+  [data-cited]::before {
+    transform: scaleY(1);
   }
   [data-cited] > .cite-number {
     background-color: var(--cite);
@@ -228,6 +253,10 @@
   [data-cited] > .cite-text {
     --cite-tint: var(--cite-wash);
     background-size: 100% 100%;
+  }
+  [data-cited="arriving"]::before {
+    animation: cite-mark var(--duration-arrive) var(--ease-out-quart) both;
+    animation-delay: calc(var(--cite-index, 0) * 40ms);
   }
   [data-cited="arriving"] > .cite-text {
     animation:
@@ -257,6 +286,15 @@
   }
 }
 
+@keyframes cite-mark {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @keyframes cite-settle {
   from {
     --cite-tint: var(--cite-wash-strong);
@@ -267,11 +305,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-cited="arriving"] > .cite-text {
+  [data-cited="arriving"] > .cite-text,
+  [data-cited="arriving"]::before {
     animation: none;
-    background-size: 100% 100%;
   }
-  .cite-number {
+  .cite-number,
+  .cite-text,
+  .cite-row::before {
     transition: none;
   }
 }
