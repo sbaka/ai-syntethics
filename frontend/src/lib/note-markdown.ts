@@ -4,7 +4,7 @@
  *
  *   > **DRAFT: needs clinician review**
  *   >
- *   > Source: Visit 5 · Follow-up · 2026-03-18
+ *   > Source: Visit 5 · Follow-up · 2026-03-18 · SYNTHETIC DATA
  *
  *   ## Subjective
  *
@@ -16,6 +16,9 @@ import type { NoteStatement, SoapNote } from "@/lib/api"
 
 /** The first line of every exported note. */
 export const DRAFT_LINE = "> **DRAFT: needs clinician review**"
+
+/** Carried by every exported note drafted from a record visit: the record is synthetic. */
+export const SYNTHETIC_LABEL = "SYNTHETIC DATA"
 
 export const SOAP_SECTIONS = [
   { key: "subjective", title: "Subjective" },
@@ -58,11 +61,13 @@ export function isEmptyNote(note: SoapNote): boolean {
 }
 
 /**
- * The note as Markdown. `visitLabel` names the source ("Visit 5 · Follow-up · 2026-03-18");
- * null means a pasted transcript.
+ * The note as Markdown. `visitLabel` names the source ("Visit 5 · Follow-up · 2026-03-18"), and the
+ * Source line then ends "· SYNTHETIC DATA"; null means a pasted transcript, which is the
+ * clinician's own text and isn't labelled synthetic.
  */
 export function noteToMarkdown(note: SoapNote, visitLabel: string | null): string {
-  const out = [DRAFT_LINE, ">", `> Source: ${visitLabel ? escapeInline(visitLabel) : "pasted transcript"}`]
+  const source = visitLabel ? `${escapeInline(visitLabel)} · ${SYNTHETIC_LABEL}` : "pasted transcript"
+  const out = [DRAFT_LINE, ">", `> Source: ${source}`]
   for (const { key, title } of SOAP_SECTIONS) {
     out.push("", `## ${title}`, "")
     const statements = note[key]
@@ -80,6 +85,18 @@ export function withDraftLine(markdown: string): string {
   const body = markdown.replace(/^﻿/, "")
   if (/^\s*>\s*\*\*DRAFT: needs clinician review\*\*/.test(body)) return body.endsWith("\n") ? body : `${body}\n`
   return `${DRAFT_LINE}\n\n${body.replace(/^\s+/, "")}${body.endsWith("\n") ? "" : "\n"}`
+}
+
+/**
+ * What Copy and Download hand over: the Markdown with the DRAFT line first and, for a note drafted
+ * from a record visit, the SYNTHETIC DATA label. An edit that removed either gets it back, inside
+ * the DRAFT blockquote.
+ */
+export function exportMarkdown(markdown: string, synthetic: boolean): string {
+  const body = withDraftLine(markdown)
+  if (!synthetic || body.includes(SYNTHETIC_LABEL)) return body
+  const firstBreak = body.indexOf("\n")
+  return `${body.slice(0, firstBreak)}\n>\n> ${SYNTHETIC_LABEL}${body.slice(firstBreak)}`
 }
 
 /** "visit-05" → "draft-note-visit-05.md"; a pasted transcript → "draft-note-pasted.md". */

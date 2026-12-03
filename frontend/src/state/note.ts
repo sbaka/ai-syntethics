@@ -1,6 +1,10 @@
 /**
- * Draft note store: the source the clinician picked, the pasted text, the generated note, the
- * edited Markdown and whether the editor is open.
+ * Draft note store: the source the clinician picked, the pasted text, the current draft, the edited
+ * Markdown, whether the editor is open, and the request in flight.
+ *
+ * The current draft and the request are separate on purpose: a new request leaves the draft and
+ * its edits alone until the new draft arrives, so a failed request never costs the clinician the
+ * note they already have.
  *
  * Like the Ask store it lives above the workspace layout, so a tab switch or the wide/narrow
  * layout change (which remounts the panels) loses nothing, and a request in flight still lands.
@@ -21,17 +25,24 @@ import { PASTED_TRANSCRIPT_ID, useSelection } from "@/state/selection"
 
 export type NoteSource = "visit" | "paste"
 
-/** What a note was drafted from, kept with the result so the header and export can name it. */
+/** What a note was drafted from, kept with it so the header and export can name it. */
 export interface NoteOrigin {
   request: NoteRequest
   /** "Visit 5 · Follow-up · 2026-03-18", or null for a pasted transcript. */
   label: string | null
 }
 
-export type NoteResult =
+/** A generated note. Its identity changes with every new draft. */
+export interface NoteDraft {
+  origin: NoteOrigin
+  response: NoteResponse
+  /** The note as generated, in Markdown (`noteToMarkdown`). */
+  markdown: string
+}
+
+export type NoteRequestState =
   | { status: "idle" }
   | { status: "loading"; origin: NoteOrigin }
-  | { status: "success"; origin: NoteOrigin; response: NoteResponse; markdown: string }
   | { status: "error"; origin: NoteOrigin; error: ApiError }
 
 export interface NoteStore {
@@ -42,10 +53,13 @@ export interface NoteStore {
   setVisitId(id: string): void
   pasteText: string
   setPasteText(text: string): void
-  result: NoteResult
+  /** The latest note that arrived; kept while a new one is drafted, and if drafting fails. */
+  draft: NoteDraft | null
+  /** The last request: in flight, failed, or settled (idle). */
+  request: NoteRequestState
   /**
    * Draft a note. Returns false, and does nothing, while a request is in flight or when the
-   * request is empty.
+   * request is empty. Callers confirm first when `editedMarkdown` is set: a new draft replaces it.
    */
   generate(request: NoteRequest, label: string | null): boolean
   /** Draft the last request again. */
@@ -79,24 +93,26 @@ export function NoteProvider({ children }: { children: ReactNode }) {
   const [source, setSource] = useState<NoteSource>("visit")
   const [visitId, setVisitId] = useState<string | null>(null)
   const [pasteText, setPasteText] = useState("")
-  const [result, setResult] = useState<NoteResult>({ status: "idle" })
+  const [draft, setDraft] = useState<NoteDraft | null>(null)
+  const [request, setRequest] = useState<NoteRequestState>({ status: "idle" })
   const [editedMarkdown, setEditedMarkdown] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [gate] = useState(createGate)
 
   const generate = useCallback(
-    (request: NoteRequest, label: string | null) => {
-      const empty = request.visit_id ? false : !request.transcript?.trim()
+    (req: NoteRequest, label: string | null) => {
+      const empty = req.visit_id ? false : !req.transcript?.trim()
       if (empty || !gate.enter()) return false
-      const origin: NoteOrigin = { request, label }
-      setResult({ status: "loading", origin })
-      // A new draft replaces the old one, its edits and its highlight.
-      setEditedMarkdown(null)
-      setEditing(false)
-      clearHighlight()
-      draftNote(request)
+      const origin: NoteOrigin = { request: req, label }
+      setRequest({ status: "loading", origin })
+      draftNote(req)
         .then((response) => {
-          setResult({ status: "success", origin, response, markdown: noteToMarkdown(response.note, label) })
+          // Only now does the new draft replace the old one, its edits and its highlight.
+          setDraft({ origin, response, markdown: noteToMarkdown(response.note, label) })
+          setEditedMarkdown(null)
+          setEditing(false)
+          setRequest({ status: "idle" })
+          clearHighlight()
           // Show the transcript the note was drafted from, so its statements can light its lines.
           if (response.visit_id) setVisit(response.visit_id)
           else showTranscript({ title: "Pasted transcript", turns: response.turns })
@@ -104,7 +120,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
         .catch((error: unknown) => {
           const apiError =
             error instanceof ApiError ? error : new ApiError(500, "The server sent a response the app couldn't read.")
-          setResult({ status: "error", origin, error: apiError })
+          setRequest({ status: "error", origin, error: apiError })
         })
         .finally(() => {
           gate.leave()
@@ -114,7 +130,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
     [clearHighlight, setVisit, showTranscript, gate],
   )
 
-  const lastOrigin = result.status === "idle" ? null : result.origin
+  const lastOrigin = request.status !== "idle" ? request.origin : (draft?.origin ?? null)
   const retry = useCallback(() => {
     if (lastOrigin) generate(lastOrigin.request, lastOrigin.label)
   }, [generate, lastOrigin])
@@ -127,7 +143,8 @@ export function NoteProvider({ children }: { children: ReactNode }) {
       setVisitId,
       pasteText,
       setPasteText,
-      result,
+      draft,
+      request,
       generate,
       retry,
       editedMarkdown,
@@ -135,7 +152,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
       editing,
       setEditing,
     }),
-    [source, visitId, pasteText, result, generate, retry, editedMarkdown, editing],
+    [source, visitId, pasteText, draft, request, generate, retry, editedMarkdown, editing],
   )
   return createElement(NoteContext.Provider, { value: store }, children)
 }

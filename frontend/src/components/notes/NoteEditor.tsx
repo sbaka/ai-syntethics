@@ -53,6 +53,7 @@ export function NoteEditor({
   onMarkdownChange,
   label,
   header,
+  readOnly = false,
 }: {
   markdown: string
   onMarkdownChange: (markdown: string) => void
@@ -60,6 +61,8 @@ export function NoteEditor({
   label: string
   /** Rendered between the toolbar and the text, e.g. a hint. */
   header?: ReactNode
+  /** While a new draft is on its way: nothing typed now would survive it. */
+  readOnly?: boolean
 }) {
   const editor = usePlateEditor({
     plugins: NOTE_PLUGINS,
@@ -90,6 +93,7 @@ export function NoteEditor({
           <Editor
             variant="none"
             aria-label={label}
+            readOnly={readOnly}
             autoFocus
             className="note-editor min-h-96 px-6 pt-4 pb-10 text-reading text-foreground"
           />

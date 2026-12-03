@@ -418,9 +418,19 @@ Markdown in `frontend/src/lib/note-markdown.ts` and the state in `NoteProvider`
   `[L13-15]` markers, then the text in `text-reading`. It opens seeded from `noteToMarkdown`, which
   starts with the DRAFT blockquote. Every edit is serialised back to Markdown in the store, so
   leaving edit mode, switching tabs or the layout remount keep it; a Teal Tint notice then says the
-  exports use the edited Markdown, with "Discard edits". Exports always start with the DRAFT line:
-  if an edit removed it, it goes back on top. Plate and the Markdown parser load lazily on first
-  Edit, behind a skeleton shaped like the editor.
+  exports use the edited Markdown, with "Discard edits". Exports always start with the DRAFT line,
+  and a note from a record visit carries SYNTHETIC DATA on its Source line; if an edit removed
+  either, it goes back into the DRAFT blockquote. Plate and the Markdown parser load lazily on first
+  Edit, behind a skeleton shaped like the editor. If that code fails to load, an error boundary
+  shows a calm "Couldn't load the editor" card (unplug icon, Retry with a fresh load) above the
+  unedited note; the rest of the app keeps working.
+- Drafting again: with edits present, Generate (or Retry) first shows an inline Teal Tint row,
+  "Generating a new draft replaces your edits." with Cancel and a primary "Replace edits" (focused;
+  Escape cancels and focus returns to Generate). No modal: the note stays readable. The current
+  draft and its edits stay until the new draft arrives: while it is on its way a Muted Paper status
+  row says so, Edit is disabled and an open editor turns read-only. If the request fails, the error
+  card ("Couldn't draft a new note", the detail, "The draft below is unchanged.", Retry) sits above
+  the previous draft, which is untouched.
 
 ### Motion tokens
 `--ease-out-quart` `cubic-bezier(0.25, 1, 0.5, 1)`; `--duration-micro` 120ms (hover, colour);
