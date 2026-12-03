@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 
+import { AskView } from "@/components/ask/AskView"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { PatientRail } from "@/components/workspace/PatientRail"
 import { SafetyFooter } from "@/components/workspace/SafetyFooter"
@@ -7,12 +8,16 @@ import { TranscriptPane } from "@/components/workspace/TranscriptPane"
 import { ViewIntro, WorkspaceTabs, type WorkspaceTab } from "@/components/workspace/WorkspaceTabs"
 import { loadPatient, loadVisits, newestFirst } from "@/lib/record"
 import { useRequest } from "@/lib/use-request"
+import { AskProvider } from "@/state/ask"
 import { SelectionProvider, useSelection } from "@/state/selection"
 
 export default function App() {
   return (
     <SelectionProvider>
-      <Workspace />
+      {/* Above the panel group, so the Ask view keeps its state across tab switches and layout changes. */}
+      <AskProvider>
+        <Workspace />
+      </AskProvider>
     </SelectionProvider>
   )
 }
@@ -52,15 +57,7 @@ function Workspace() {
           <WorkspaceTabs
             value={tab}
             onValueChange={setTab}
-            ask={
-              <ViewIntro title="Ask about the record">
-                <p>
-                  Ask a question about this patient’s visits. Each answer quotes the transcript lines it rests
-                  on, and those lines light up in the transcript. When the visits don’t say, the answer is
-                  “Not found in the record”.
-                </p>
-              </ViewIntro>
-            }
+            ask={<AskView />}
             note={
               <ViewIntro title="Draft a SOAP note">
                 <p>

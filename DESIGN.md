@@ -351,6 +351,31 @@ than re-creating the markup. A `.cite-row` with `data-cited`, holding a `.cite-n
 - Colour is never the only signal: the line-number plaque also turns bold, and screen readers get
   `aria-current="location"` on the first cited line (set this in the transcript view).
 
+### Ask view
+Built in `frontend/src/components/ask/` (`AskView`, `AnswerCard`, `CitationChip`, `RetrievalPanel`).
+- Order down the centre pane: Heading 1 "Ask about the record" and one line of intro, then the
+  question form (visible "Question" label, `Textarea` in Card White with the Control Edge border,
+  a hint "Enter to ask · Shift+Enter for a new line", and the primary Ask button on the right),
+  then the result: the question as a Heading 3 at the `text-lg` step, and one result card.
+- Empty: "Try a question from the record" and four suggested questions from the evaluation set,
+  as full-width Teal Tint rows with a trailing arrow. Clicking one asks it.
+- Loading: the textarea and Ask are disabled, the button shows the spinner, and the result card
+  holds "Searching the visits…" over skeleton lines and two plaque-shaped skeletons.
+- Answer: the answer in `text-reading`, then "Sources" (`text-xs` semibold Muted Ink, not caps) and
+  the citation plaques `V5 · L13–15`. Plaques are 24px tall buttons, so they meet the 24px target
+  minimum; the tooltip shows the visit and its date. The plaque whose lines are lit is filled with
+  Wayfinding Yellow and `aria-pressed`. The first source is lit as soon as the answer arrives.
+- Not found: the same card, a hollow ring marker in Muted Ink, "Not found in the record" in
+  semibold ink and one muted line. Asking a new question clears the previous answer's highlight,
+  so nothing stays lit behind a not-found answer.
+- Error: the same card with Retry. Status 0 is calm (unplug icon, "Can't reach the backend", the
+  start command); any other status shows a Fail Brick alert icon, "Couldn't answer this question"
+  and the server's own detail.
+- Retrieval: below a hairline separator, a ghost "Show retrieval N" toggle opens a compact mono
+  table (rank, chunk ID, visit date, rerank score to three decimals). Collapsed by default.
+- The Ask state lives in `AskProvider` (`frontend/src/state/ask.ts`) above the panel group, so tab
+  switches and the wide/narrow layout change keep the question, the answer and the draft text.
+
 ### Motion tokens
 `--ease-out-quart` `cubic-bezier(0.25, 1, 0.5, 1)`; `--duration-micro` 120ms (hover, colour);
 `--duration-state` 200ms (tabs, panels, toasts); `--duration-arrive` 240ms (citation draw);
