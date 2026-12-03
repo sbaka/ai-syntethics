@@ -1,4 +1,4 @@
-"""FastAPI entry point: CORS, error mapping and the health check."""
+"""FastAPI entry point: CORS, error mapping, the health check and the startup index build."""
 
 import logging
 from collections.abc import AsyncIterator
@@ -11,6 +11,8 @@ from fastapi.responses import JSONResponse
 from app.ai.cloudflare import CloudflareNotConfigured, ModelResponseError, get_ai
 from app.api import router
 from app.config import settings
+from app.record import load_visits
+from app.retrieval.index import HybridIndex
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 # httpx logs every request URL (it contains the account ID); app.ai.cloudflare logs the
@@ -19,13 +21,36 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 
+async def _build_index(app: FastAPI) -> None:
+    """Build the retrieval index. On failure, log it and leave the index unbuilt."""
+    index = HybridIndex(get_ai())
+    try:
+        await index.build(load_visits())
+    except CloudflareNotConfigured as exc:
+        app.state.index_error = exc
+        logger.warning("Retrieval index not built: Cloudflare rejected the credentials.")
+    except Exception as exc:
+        app.state.index_error = exc
+        # ModelResponseError messages carry only the model and status; anything else is
+        # logged by type so no transcript text can leak into the log.
+        reason = str(exc) if isinstance(exc, ModelResponseError) else type(exc).__name__
+        logger.error("Retrieval index not built: %s", reason)
+    else:
+        app.state.index = index
+        logger.info("Retrieval index built: %d chunks", len(index.chunks))
+
+
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    app.state.index = None
+    app.state.index_error = None
     if not settings.cloudflare_configured:
         logger.warning(
             "Cloudflare credentials not configured: set CF_ACCOUNT_ID and CF_API_TOKEN in .env "
             "(see .env.example). AI endpoints will return 503 until then."
         )
+    else:
+        await _build_index(app)
     yield
     await get_ai().aclose()
 
