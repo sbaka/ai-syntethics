@@ -93,6 +93,7 @@
   --color-fail: var(--fail);
   --color-fail-wash: var(--fail-wash);
   --color-unsupported: var(--unsupported);
+  --color-unsupported-wash: var(--unsupported-wash);
 
   /* Radii: small, plaque-like. */
   --radius-xs: calc(var(--radius) * 0.5);
@@ -103,6 +104,7 @@
   --radius-2xl: calc(var(--radius) * 1.67);
   --radius-3xl: calc(var(--radius) * 2);
   --radius-4xl: calc(var(--radius) * 2.67);
+  --color-brand: var(--brand);
 }
 
 :root {
@@ -163,6 +165,7 @@
   --fail: oklch(0.52 0.17 28);
   --fail-wash: oklch(0.958 0.025 28);
   --unsupported: oklch(0.5 0.12 45);
+  --unsupported-wash: oklch(0.962 0.022 50);
 
   /* Data series: a teal ramp. */
   --chart-1: oklch(0.42 0.075 212);
@@ -170,6 +173,8 @@
   --chart-3: oklch(0.68 0.07 198);
   --chart-4: oklch(0.8 0.05 195);
   --chart-5: oklch(0.31 0.05 216);
+  /* Plate UI's accent (editor selection), mapped to the signage teal. */
+  --brand: oklch(0.42 0.075 212);
 }
 
 @layer base {

@@ -31,6 +31,7 @@ colors:
   fail-brick: "oklch(0.52 0.17 28)"
   fail-wash: "oklch(0.958 0.025 28)"
   unsupported-clay: "oklch(0.5 0.12 45)"
+  unsupported-wash: "oklch(0.962 0.022 50)"
 typography:
   heading-1:
     fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
@@ -200,7 +201,9 @@ rail muted text 7.5:1, control edge 3.2:1, cite mark on card white 3.2:1.
 State colours, used only where they carry meaning:
 - **Pass Green** `oklch(0.48 0.11 158)` on **Pass Wash** `oklch(0.955 0.035 158)` (eval pass).
 - **Fail Brick** `oklch(0.52 0.17 28)` on **Fail Wash** `oklch(0.958 0.025 28)` (eval fail, errors, destructive).
-- **Unsupported Clay** `oklch(0.5 0.12 45)`: the marker for a note statement with no valid source line.
+- **Unsupported Clay** `oklch(0.5 0.12 45)` on **Unsupported Wash** `oklch(0.962 0.022 50)`: a note
+  statement with no valid source line (the row's wash, a clay "No source line" plaque with a
+  crossed-circle icon, and clay counts in the section header).
 
 ### Neutral
 - **Cool Paper** `oklch(0.985 0.004 220)`: app background. **Card White** `oklch(1 0 0)`: the
@@ -303,7 +306,8 @@ animate-spin`), and use `disabled`.
   focusable; hover fills it with Wayfinding Yellow. Clicking opens the transcript at that visit and
   plays the arrival.
 - `draft`: the DRAFT plaque. Always paired with a Draft Field segment reading "needs clinician
-  review" (see `App.tsx` for the two-segment markup).
+  review": use `DraftPlaque` from `frontend/src/components/notes/NoteView.tsx` (screen readers hear
+  "Draft: needs clinician review").
 - `synthetic`: dashed hairline border, mono label caps, Muted Ink. Always on screen (rail, footer,
   and any pane that shows patient data).
 - `success` / `fail`: eval pass/fail.
@@ -379,6 +383,44 @@ Built in `frontend/src/components/ask/` (`AskView`, `AnswerCard`, `CitationChip`
   table (rank, chunk ID, visit date, rerank score to three decimals). Collapsed by default.
 - The Ask state lives in `AskProvider` (`frontend/src/state/ask.ts`) above the panel group, so tab
   switches and the wide/narrow layout change keep the question, the answer and the draft text.
+
+### Draft note view
+Built in `frontend/src/components/notes/` (`NoteView`, `SoapSection`, `NoteEditor`), with the
+Markdown in `frontend/src/lib/note-markdown.ts` and the state in `NoteProvider`
+(`frontend/src/state/note.ts`), above the panel group like the Ask store.
+- Order down the centre pane: Heading 1 "Draft a SOAP note" and one intro line; a "Source"
+  segmented control (two radios, Teal Tint on the chosen one: "Visit in the record" | "Pasted
+  transcript"); then either a native `select` of visits (newest first, defaulting to the visit open
+  in the transcript pane; changing it opens that visit) or a "Transcript text" `Textarea` with a
+  hint on how speakers are read; then a one-line hint and the primary "Generate draft" button.
+- While drafting: the select or textarea stays focusable but read-only (`aria-disabled`, Muted
+  Paper fill); Generate is disabled with the spinner; focus moves to the source control first. An
+  always-mounted polite live region says "Drafting the note…", then "Draft ready, N statements, M
+  without a source line"; Copy and Download announce themselves there too.
+- The note header is sticky at the top of the pane in every result state (drafting, error, empty,
+  generated, editing), so the DRAFT plaque never scrolls away: `DraftPlaque` first, SYNTHETIC DATA
+  on the right for record visits (not for a pasted transcript), the source as a Heading 3
+  ("Visit 5 · Follow-up · 2026-03-18" or "Pasted transcript"), the statement counts, and the
+  actions: Edit / Done editing, Copy as Markdown (shows "Copied" for 2s), Download .md.
+- Sections: one card per SOAP section (Hairline border, lg radius, no nesting), Heading 2 at
+  `text-lg` and a mono count. A sourced statement is a full-width button row: the statement in
+  `text-reading` and a citation plaque (`L15, 17`) on the right. Resting the pointer on it for 120ms,
+  focusing it, or clicking it lights its lines through `highlightLines`; click always replays the
+  arrival. The row whose lines are lit gets Muted Paper and `aria-pressed`, and its plaque fills
+  Wayfinding Yellow. An empty section says "Nothing for this section in the transcript."
+- A pasted transcript's parsed turns go to the transcript pane (`showTranscript`, titled "Pasted
+  transcript"), so its statements light its lines the same way.
+- Empty note (all four sections empty): one calm card with the hollow marker, "No statements in
+  this draft", a line on why, and "Draft again". Error: the Ask error card pattern ("Couldn't draft
+  the note" with the server's detail, or the calm unplugged state) with Retry.
+- Edit: Plate (shadcn registry) in one Card White frame: a small toolbar (bold, italic, section
+  heading, subheading, quote, bulleted list; the pressed state is Teal Tint), a hint row about the
+  `[L13-15]` markers, then the text in `text-reading`. It opens seeded from `noteToMarkdown`, which
+  starts with the DRAFT blockquote. Every edit is serialised back to Markdown in the store, so
+  leaving edit mode, switching tabs or the layout remount keep it; a Teal Tint notice then says the
+  exports use the edited Markdown, with "Discard edits". Exports always start with the DRAFT line:
+  if an edit removed it, it goes back on top. Plate and the Markdown parser load lazily on first
+  Edit, behind a skeleton shaped like the editor.
 
 ### Motion tokens
 `--ease-out-quart` `cubic-bezier(0.25, 1, 0.5, 1)`; `--duration-micro` 120ms (hover, colour);

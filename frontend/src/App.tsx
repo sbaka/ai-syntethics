@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 
 import { AskView } from "@/components/ask/AskView"
+import { NoteView } from "@/components/notes/NoteView"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { PatientRail } from "@/components/workspace/PatientRail"
 import { SafetyFooter } from "@/components/workspace/SafetyFooter"
@@ -9,14 +10,18 @@ import { ViewIntro, WorkspaceTabs, type WorkspaceTab } from "@/components/worksp
 import { loadPatient, loadVisits, newestFirst } from "@/lib/record"
 import { useRequest } from "@/lib/use-request"
 import { AskProvider } from "@/state/ask"
+import { NoteProvider } from "@/state/note"
 import { SelectionProvider, useSelection } from "@/state/selection"
 
 export default function App() {
   return (
     <SelectionProvider>
-      {/* Above the panel group, so the Ask view keeps its state across tab switches and layout changes. */}
+      {/* Above the panel group, so the Ask and Draft note views keep their state across tab switches
+          and layout changes. */}
       <AskProvider>
-        <Workspace />
+        <NoteProvider>
+          <Workspace />
+        </NoteProvider>
       </AskProvider>
     </SelectionProvider>
   )
@@ -58,14 +63,7 @@ function Workspace() {
             value={tab}
             onValueChange={setTab}
             ask={<AskView />}
-            note={
-              <ViewIntro title="Draft a SOAP note">
-                <p>
-                  Draft a note from a visit in the record or from a pasted transcript. Each statement links to
-                  its source lines, and every note is labelled DRAFT: needs clinician review.
-                </p>
-              </ViewIntro>
-            }
+            note={<NoteView visits={visits} />}
             evaluation={
               <ViewIntro title="Evaluation">
                 <p>
