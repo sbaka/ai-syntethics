@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-xs border border-transparent px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
@@ -18,6 +18,14 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        /* Citation plaque, e.g. "V4 · L13–14". Wayfinding yellow is reserved for citations. */
+        cite: "border-cite-edge bg-cite-wash font-mono text-cite-foreground tabular-nums [a]:hover:bg-cite [button]:hover:bg-cite",
+        /* DRAFT plaque: solid signage ink. Pair with the "needs clinician review" field. */
+        draft: "h-6 bg-draft px-2 text-label tracking-[0.08em] text-draft-foreground uppercase",
+        /* Understated, always-visible provenance tag. */
+        synthetic: "border-dashed border-muted-foreground/40 bg-transparent font-mono text-label font-medium tracking-[0.08em] text-muted-foreground uppercase",
+        success: "bg-success-wash text-success",
+        fail: "bg-fail-wash text-fail",
       },
     },
     defaultVariants: {

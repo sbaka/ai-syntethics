@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T09:35:24.649Z",
+  "title": "Design System: Clinical Notes Assistant",
+  "extensions": {
+    "colorMeta": {
+      "signage-teal": {
+        "role": "primary",
+        "displayName": "Signage Teal",
+        "canonical": "oklch(0.42 0.075 212)",
+        "tonalRamp": [
+          "oklch(0.2 0.043 212)",
+          "oklch(0.3 0.052 212)",
+          "oklch(0.4 0.061 212)",
+          "oklch(0.5 0.070 212)",
+          "oklch(0.62 0.069 212)",
+          "oklch(0.74 0.058 212)",
+          "oklch(0.86 0.047 212)",
+          "oklch(0.95 0.039 212)"
+        ]
+      },
+      "panel-teal": {
+        "role": "primary",
+        "displayName": "Panel Teal (rail, DRAFT)",
+        "canonical": "oklch(0.31 0.05 216)",
+        "tonalRamp": [
+          "oklch(0.2 0.029 216)",
+          "oklch(0.3 0.035 216)",
+          "oklch(0.4 0.041 216)",
+          "oklch(0.5 0.047 216)",
+          "oklch(0.62 0.046 216)",
+          "oklch(0.74 0.039 216)",
+          "oklch(0.86 0.031 216)",
+          "oklch(0.95 0.026 216)"
+        ]
+      },
+      "wayfinding-yellow": {
+        "role": "secondary",
+        "displayName": "Wayfinding Yellow (citations only)",
+        "canonical": "oklch(0.87 0.15 93)",
+        "tonalRamp": [
+          "oklch(0.2 0.087 93)",
+          "oklch(0.3 0.105 93)",
+          "oklch(0.4 0.123 93)",
+          "oklch(0.5 0.141 93)",
+          "oklch(0.62 0.137 93)",
+          "oklch(0.74 0.116 93)",
+          "oklch(0.86 0.094 93)",
+          "oklch(0.95 0.078 93)"
+        ]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "oklch(0.985 0.004 220)",
+        "tonalRamp": [
+          "oklch(0.2 0.012 222)",
+          "oklch(0.3 0.014 222)",
+          "oklch(0.4 0.016 222)",
+          "oklch(0.5 0.019 222)",
+          "oklch(0.62 0.018 222)",
+          "oklch(0.74 0.015 222)",
+          "oklch(0.86 0.013 222)",
+          "oklch(0.95 0.010 222)"
+        ]
+      },
+      "blue-black-ink": {
+        "role": "neutral",
+        "displayName": "Blue-black Ink",
+        "canonical": "oklch(0.24 0.025 235)"
+      },
+      "pass-green": {
+        "role": "tertiary",
+        "displayName": "Pass Green",
+        "canonical": "oklch(0.48 0.11 158)"
+      },
+      "fail-brick": {
+        "role": "tertiary",
+        "displayName": "Fail Brick",
+        "canonical": "oklch(0.52 0.17 28)"
+      },
+      "unsupported-clay": {
+        "role": "tertiary",
+        "displayName": "Unsupported Clay",
+        "canonical": "oklch(0.5 0.12 45)"
+      }
+    },
+    "typographyMeta": {
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Transcript lines, answers, note statements."
+      },
+      "data": {
+        "displayName": "Data (mono)",
+        "purpose": "Line numbers, V/L citation tags, dates, IDs, scores. Tabular figures."
+      },
+      "label": {
+        "displayName": "Plaque label",
+        "purpose": "Uppercase tracked text inside DRAFT and SYNTHETIC DATA plaques only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating",
+        "value": "shadcn default (offset + soft blur)",
+        "purpose": "Popover, tooltip, toast, dropdown only. Panes and cards are flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "All transitions."
+      },
+      {
+        "name": "duration-micro",
+        "value": "120ms",
+        "purpose": "Hover and colour changes; line-number plaque fill."
+      },
+      {
+        "name": "duration-state",
+        "value": "200ms",
+        "purpose": "Tabs, panels, toasts."
+      },
+      {
+        "name": "duration-arrive",
+        "value": "240ms",
+        "purpose": "Citation wash draws top-down; staggered 40ms per line."
+      },
+      {
+        "name": "duration-settle",
+        "value": "1200ms",
+        "purpose": "Citation wash settles from strong to resting."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-transcript",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view.",
+      "html": "<button class=\"ds-btn-primary\">Ask</button>",
+      "css": ".ds-btn-primary{background:oklch(0.42 0.075 212);color:oklch(0.99 0.004 210);height:32px;padding:0 10px;border:0;border-radius:5px;font:500 14px/1 \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;transition:background 120ms cubic-bezier(0.25,1,0.5,1)}.ds-btn-primary:hover{background:oklch(0.36 0.064 212)}.ds-btn-primary:focus-visible{outline:2px solid oklch(0.55 0.085 212);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn-outline\">Draft note</button>",
+      "css": ".ds-btn-outline{background:oklch(0.985 0.004 220);color:oklch(0.24 0.025 235);height:32px;padding:0 10px;border:1px solid oklch(0.905 0.008 222);border-radius:5px;font:500 14px/1 \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif}.ds-btn-outline:hover{background:oklch(0.958 0.007 220)}.ds-btn-outline:focus-visible{outline:2px solid oklch(0.55 0.085 212);outline-offset:2px}"
+    },
+    {
+      "name": "Citation Tag",
+      "kind": "chip",
+      "refersTo": "citation-tag",
+      "description": "Opens the transcript at the cited lines.",
+      "html": "<button class=\"ds-cite\">V3 · L11</button>",
+      "css": ".ds-cite{background:oklch(0.968 0.055 96);color:oklch(0.27 0.045 75);border:1px solid oklch(0.78 0.13 88);border-radius:3px;height:20px;padding:0 6px;font:600 12px/1 \"Atkinson Hyperlegible Mono Variable\",ui-monospace,monospace;font-variant-numeric:tabular-nums}.ds-cite:hover{background:oklch(0.87 0.15 93)}.ds-cite:focus-visible{outline:2px solid oklch(0.55 0.085 212);outline-offset:2px}"
+    },
+    {
+      "name": "Draft Plaque",
+      "kind": "chip",
+      "refersTo": "draft-plaque",
+      "description": "DRAFT: needs clinician review. Two segments.",
+      "html": "<span class=\"ds-draft\"><b>Draft</b><span>needs clinician review</span></span>",
+      "css": ".ds-draft{display:inline-flex;border-radius:3px;overflow:hidden;height:24px;font:600 12px/24px \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif}.ds-draft b{background:oklch(0.31 0.05 216);color:oklch(0.985 0.004 210);padding:0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.ds-draft span{background:oklch(0.94 0.018 212);color:oklch(0.3 0.05 216);padding:0 8px}"
+    },
+    {
+      "name": "Synthetic Data Tag",
+      "kind": "chip",
+      "refersTo": "synthetic-tag",
+      "description": "Always visible, understated.",
+      "html": "<span class=\"ds-synth\">Synthetic data</span>",
+      "css": ".ds-synth{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px dashed oklch(0.47 0.02 232 / 0.4);border-radius:3px;color:oklch(0.47 0.02 232);font:500 11px/1 \"Atkinson Hyperlegible Mono Variable\",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Question box and fields.",
+      "html": "<input class=\"ds-input\" placeholder=\"Ask about this patient\">",
+      "css": ".ds-input{height:32px;padding:0 10px;border:1px solid oklch(0.64 0.02 222);border-radius:5px;background:oklch(1 0 0);color:oklch(0.24 0.025 235);font:400 14px \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif}.ds-input::placeholder{color:oklch(0.47 0.02 232)}.ds-input:focus-visible{outline:2px solid oklch(0.55 0.085 212);outline-offset:1px}"
+    },
+    {
+      "name": "Cited Transcript Line",
+      "kind": "custom",
+      "refersTo": "transcript-line-number-cited",
+      "description": "Signature move: the cited line number becomes a lit plaque and the text takes a yellow wash.",
+      "html": "<div class=\"ds-line\"><span class=\"n\">10</span><p>Patient: So, more medicine?</p></div><div class=\"ds-line cited\"><span class=\"n\">11</span><p>Clinician: I would like to increase the metformin ER to 1000 mg twice a day.</p></div>",
+      "css": ".ds-line{display:grid;grid-template-columns:2.75rem 1fr;gap:0 8px;align-items:baseline;font:400 15px/1.6 \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;color:oklch(0.24 0.025 235)}.ds-line p{margin:0;padding:4px 8px;border-radius:3px}.ds-line .n{justify-self:end;padding:2px 6px;border-radius:3px;font:400 12px \"Atkinson Hyperlegible Mono Variable\",ui-monospace,monospace;color:oklch(0.47 0.02 232)}.ds-line.cited .n{background:oklch(0.87 0.15 93);color:oklch(0.27 0.045 75);font-weight:700}.ds-line.cited p{background:oklch(0.968 0.055 96)}"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Signage panel with the visits list; selected visit is a paper plaque.",
+      "html": "<nav class=\"ds-rail\"><a class=\"on\">Visit 3 <i>2025-09-12</i></a><a>Visit 4 <i>2025-12-02</i></a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:4px;width:240px;padding:16px;background:oklch(0.31 0.05 216);font:400 14px \"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif}.ds-rail a{display:flex;justify-content:space-between;padding:6px 10px;border-radius:4px;color:oklch(0.82 0.025 212)}.ds-rail a:hover{background:oklch(0.37 0.055 216)}.ds-rail a.on{background:oklch(0.985 0.004 210);color:oklch(0.27 0.05 216);font-weight:600}.ds-rail i{font:normal 12px \"Atkinson Hyperlegible Mono Variable\",monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Hospital wayfinding for a record",
+    "overview": "A hospital sign system is the most trusted graphic language a clinician walks through every day. This workspace borrows that grammar: the answer is a sign, its citations are room plaques, the transcript is the corridor, and the cited lines are \"you are here\". The world lends type, palette, density and one signature move; navigation and controls stay standard.",
+    "keyCharacteristics": [
+      "Signage-teal rail; cool paper work panes; hairline seams, no pane shadows.",
+      "One reserved accent: wayfinding yellow means this is the source.",
+      "Atkinson Hyperlegible Next for text; Atkinson Hyperlegible Mono for line numbers, tags, dates and IDs.",
+      "Small plaque-like radii (3-8px).",
+      "One authored motion moment: the citation arrival."
+    ],
+    "rules": [
+      {
+        "name": "The One Marker Rule",
+        "body": "Wayfinding yellow is used for cited line numbers, cited line washes and citation tags, and for nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Calm Draft Rule",
+        "body": "DRAFT is prominent through fill, weight and placement, never through warning hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The Calm Not-Found Rule",
+        "body": "Not found in the record renders as a neutral card with a hollow marker, never error colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plaque Caps Rule",
+        "body": "Uppercase tracked text appears only inside plaques, never as a kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Cell Rule",
+        "body": "Transcript line numbers sit in a fixed-width tabular column; highlighting never shifts layout.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep wayfinding yellow exclusive to citations.",
+      "Do show SYNTHETIC DATA wherever patient data appears.",
+      "Do label every note DRAFT: needs clinician review with the two-segment plaque.",
+      "Do render Not found in the record verbatim, in a calm neutral card.",
+      "Do use mono with tabular figures for line numbers, dates, IDs and scores."
+    ],
+    "donts": [
+      "Don't use purple gradients, glassmorphism, emoji, gradient text, or a dark theme.",
+      "Don't use yellow or amber for warnings, or red or amber on DRAFT.",
+      "Don't put kickers or eyebrows above headings.",
+      "Don't add pane shadows, nested cards, or side bars on rounded boxes.",
+      "Don't write HIPAA compliant, and never call this a demo."
+    ]
+  }
+}

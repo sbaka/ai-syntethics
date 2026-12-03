@@ -1,0 +1,352 @@
+---
+name: Clinical Notes Assistant
+description: Hospital wayfinding for a record. Every answer is a sign, and its citations light up the transcript lines it came from.
+colors:
+  cool-paper: "oklch(0.985 0.004 220)"
+  blue-black-ink: "oklch(0.24 0.025 235)"
+  card-white: "oklch(1 0 0)"
+  muted-paper: "oklch(0.958 0.007 220)"
+  muted-ink: "oklch(0.47 0.02 232)"
+  hairline: "oklch(0.905 0.008 222)"
+  control-edge: "oklch(0.64 0.02 222)"
+  signage-teal: "oklch(0.42 0.075 212)"
+  signage-teal-deep: "oklch(0.36 0.064 212)"
+  teal-tint: "oklch(0.948 0.016 208)"
+  teal-tint-ink: "oklch(0.33 0.06 214)"
+  focus-teal: "oklch(0.55 0.085 212)"
+  panel-teal: "oklch(0.31 0.05 216)"
+  panel-raised: "oklch(0.37 0.055 216)"
+  panel-seam: "oklch(0.4 0.045 216)"
+  panel-ink: "oklch(0.975 0.008 210)"
+  panel-ink-muted: "oklch(0.82 0.025 212)"
+  wayfinding-yellow: "oklch(0.87 0.15 93)"
+  wayfinding-ink: "oklch(0.27 0.045 75)"
+  cite-wash: "oklch(0.968 0.055 96)"
+  cite-wash-strong: "oklch(0.93 0.1 95)"
+  cite-edge: "oklch(0.78 0.13 88)"
+  draft-field: "oklch(0.94 0.018 212)"
+  pass-green: "oklch(0.48 0.11 158)"
+  pass-wash: "oklch(0.955 0.035 158)"
+  fail-brick: "oklch(0.52 0.17 28)"
+  fail-wash: "oklch(0.958 0.025 28)"
+  unsupported-clay: "oklch(0.5 0.12 45)"
+typography:
+  heading-1:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    lineHeight: "2rem"
+    letterSpacing: "-0.025em"
+  heading-2:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: "1.6rem"
+  reading:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: "1.6rem"
+  ui:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: "1.35rem"
+  small:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: "1.1rem"
+  label:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: "1rem"
+    letterSpacing: "0.08em"
+  data:
+    fontFamily: "Atkinson Hyperlegible Mono Variable, ui-monospace, Cascadia Mono, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: "1.1rem"
+rounded:
+  xs: "3px"
+  sm: "4px"
+  md: "5px"
+  lg: "6px"
+  xl: "8px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
+components:
+  button-primary:
+    backgroundColor: "{colors.signage-teal}"
+    textColor: "{colors.cool-paper}"
+    rounded: "{rounded.md}"
+    padding: "0 10px"
+    height: "32px"
+    typography: "{typography.ui}"
+  button-primary-hover:
+    backgroundColor: "{colors.signage-teal-deep}"
+  button-outline:
+    backgroundColor: "{colors.cool-paper}"
+    textColor: "{colors.blue-black-ink}"
+    rounded: "{rounded.md}"
+    height: "32px"
+  citation-tag:
+    backgroundColor: "{colors.cite-wash}"
+    textColor: "{colors.wayfinding-ink}"
+    rounded: "{rounded.xs}"
+    typography: "{typography.data}"
+    height: "20px"
+  citation-tag-hover:
+    backgroundColor: "{colors.wayfinding-yellow}"
+  draft-plaque:
+    backgroundColor: "{colors.panel-teal}"
+    textColor: "{colors.panel-ink}"
+    rounded: "{rounded.xs}"
+    typography: "{typography.label}"
+    height: "24px"
+  draft-field:
+    backgroundColor: "{colors.draft-field}"
+    textColor: "{colors.panel-teal}"
+    height: "24px"
+  synthetic-tag:
+    textColor: "{colors.muted-ink}"
+    rounded: "{rounded.xs}"
+    typography: "{typography.label}"
+    height: "20px"
+  rail:
+    backgroundColor: "{colors.panel-teal}"
+    textColor: "{colors.panel-ink}"
+    width: "240px"
+  rail-item-selected:
+    backgroundColor: "{colors.cool-paper}"
+    textColor: "{colors.panel-teal}"
+    rounded: "{rounded.sm}"
+  transcript-line-number:
+    textColor: "{colors.muted-ink}"
+    typography: "{typography.data}"
+    width: "44px"
+  transcript-line-number-cited:
+    backgroundColor: "{colors.wayfinding-yellow}"
+    textColor: "{colors.wayfinding-ink}"
+    rounded: "{rounded.xs}"
+---
+
+# Design System: Clinical Notes Assistant
+
+## Overview
+
+**Creative North Star: "Hospital wayfinding for a record"**
+
+A hospital's sign system is the most trusted graphic language a clinician walks through every day:
+calm panels, one legible humanist face, numbers on plaques, and a single "you are here" marker
+that tells you exactly where you stand. This workspace borrows that grammar and nothing more. The
+answer is a sign. Its citations are room plaques. The transcript is the corridor, and the cited
+lines are "you are here": their line numbers turn into lit yellow plaques and the line text takes
+a yellow wash.
+
+The world lends four things only: type (Atkinson Hyperlegible, designed for low-vision legibility),
+palette (signage teal panel, cool paper, one reserved yellow), density (a fixed rem scale and
+tabular figures), and the signature move (the cited lines lighting up). Navigation, tabs, inputs
+and tables stay standard shadcn/Radix controls. This is a working tool, not a sign costume.
+
+The theme is light because the scene is a daylit clinic office and long reading sessions. Honest
+limits stay on screen: SYNTHETIC DATA is always visible but quiet, and DRAFT is a solid plaque
+that reads as status, not alarm.
+
+**Key Characteristics:**
+- Signage-teal rail on the left; cool paper work panes; hairline seams between panes, no pane shadows.
+- One reserved accent: wayfinding yellow means "this is the source", and nothing else.
+- Atkinson Hyperlegible Next for all text; Atkinson Hyperlegible Mono for line numbers, visit/line tags, dates and IDs.
+- Small, plaque-like radii (3–8px).
+- Motion is one authored moment (the citation arrival); everything else is short state feedback.
+
+## Colors
+
+The strategy is **restrained with a committed shell**: the rail carries the signage teal at full
+strength, the work panes stay cool and quiet, and colour elsewhere only does jobs: action,
+selection, the citation, and pass/fail state. All values are OKLCH in `frontend/src/index.css`.
+Every text pair is AA or better (most are AAA). Measured: ink on paper 15.7:1, muted ink on paper
+6.5:1, citation ink on yellow 10.2:1, ink on the strong wash 13.4:1, rail muted text 7.5:1,
+control edge 3.2:1.
+
+### Primary
+- **Signage Teal** (`oklch(0.42 0.075 212)`, ≈ #005765): primary buttons, links, active tab
+  indicator, data series 1. Hover darkens to Signage Teal Deep. Focus rings use **Focus Teal**
+  (`oklch(0.55 0.085 212)`, 4.5:1 on paper).
+- **Panel Teal** (`oklch(0.31 0.05 216)`, ≈ #083640): the rail, and the DRAFT plaque. Text on it is
+  Panel Ink; secondary text is Panel Ink Muted, a tint of the teal, never grey.
+
+### Secondary
+- **Wayfinding Yellow** (`oklch(0.87 0.15 93)`, ≈ #f6d14f): lit line-number plaques. Its washes:
+  **Cite Wash** (`oklch(0.968 0.055 96)`) for cited line text at rest and citation tags,
+  **Cite Wash Strong** (`oklch(0.93 0.1 95)`) only during the arrival animation, and **Cite Edge**
+  (`oklch(0.78 0.13 88)`) for tag borders. Text on any of them is **Wayfinding Ink**
+  (`oklch(0.27 0.045 75)`) or the normal ink.
+
+### Tertiary
+State colours, used only where they carry meaning:
+- **Pass Green** `oklch(0.48 0.11 158)` on **Pass Wash** `oklch(0.955 0.035 158)` (eval pass).
+- **Fail Brick** `oklch(0.52 0.17 28)` on **Fail Wash** `oklch(0.958 0.025 28)` (eval fail, errors, destructive).
+- **Unsupported Clay** `oklch(0.5 0.12 45)`: the marker for a note statement with no valid source line.
+
+### Neutral
+- **Cool Paper** `oklch(0.985 0.004 220)`: app background. **Card White** `oklch(1 0 0)`: the
+  transcript pane, answer cards and popovers.
+- **Blue-black Ink** `oklch(0.24 0.025 235)`: all body text. **Muted Ink** `oklch(0.47 0.02 232)`:
+  secondary text, line numbers at rest, the SYNTHETIC DATA tag.
+- **Muted Paper** `oklch(0.958 0.007 220)`: hover and skeleton fills. **Teal Tint**
+  `oklch(0.948 0.016 208)`: secondary buttons and the selected-row tint.
+- **Hairline** `oklch(0.905 0.008 222)`: every border and pane seam. **Control Edge**
+  `oklch(0.64 0.02 222)`: input borders only (3.2:1, the non-text minimum).
+
+### Named Rules
+**The One Marker Rule.** Wayfinding yellow means "this is the source". It is used for cited line
+numbers, cited line washes and citation tags, and for nothing else: not warnings, not focus, not
+"new", not hover on unrelated things. If something else needs attention, it uses a state colour.
+
+**The Calm Draft Rule.** DRAFT is prominent through fill, weight and placement (a solid panel-teal
+plaque, always the first thing in the note header), never through warning hues. No red, amber or
+yellow on draft status.
+
+**The Calm Not-Found Rule.** "Not found in the record" is a correct answer. It renders as a neutral
+answer card with a hollow marker and muted ink, never with error colours or icons.
+
+## Typography
+
+**UI and reading:** Atkinson Hyperlegible Next Variable (`@fontsource-variable/atkinson-hyperlegible-next`).
+**Data:** Atkinson Hyperlegible Mono Variable (`@fontsource-variable/atkinson-hyperlegible-mono`).
+
+One family carries headings, body, labels and buttons. Its letterforms are built to be
+unmistakable (I/l/1, O/0), which suits drug names, doses and line numbers; the zero is slashed by
+design. Mono is for data only: line numbers, `V3 · L11` tags, dates, visit IDs and eval scores. It
+always uses tabular figures, so columns never jitter.
+
+### Hierarchy
+Fixed rem scale, ratio of about 1.125, no fluid type. Tailwind utilities in brackets.
+- **Heading 1** (`text-2xl`, 1.625rem / 2rem, bold, -0.025em): one per view.
+- **Heading 2** (`text-lg`, 1.125rem / 1.6rem, semibold): the question, section titles.
+- **Heading 3** (`text-sm` semibold): pane headers, group titles.
+- **Reading** (`text-reading`, 0.9375rem / 1.6rem): transcript lines, answers, note statements. Max 75ch (`max-w-prose`).
+- **UI** (`text-sm`, 0.875rem / 1.35rem): the body default; controls, lists, tables.
+- **Small** (`text-xs`, 0.75rem): metadata, footer.
+- **Label** (`text-label`, 0.6875rem, uppercase, +0.08em, semibold): plaques only (DRAFT, SYNTHETIC DATA).
+
+### Named Rules
+**The Plaque Caps Rule.** Uppercase tracked text appears only inside plaques (DRAFT, SYNTHETIC
+DATA). It is never a kicker or eyebrow above a heading.
+
+## Layout
+
+The workspace from the spec: **rail | centre | transcript**, then a footer strip.
+- Rail: 240px (`w-60`), Panel Teal, full height. Patient summary, then the visits list.
+- Centre and transcript panes: shadcn `ResizablePanelGroup`, divided by a 1px Hairline seam
+  (the handle), not by gaps or shadows. The transcript pane is Card White, the centre is Cool Paper.
+- Footer: one line, `text-xs`, Hairline top border: SYNTHETIC DATA tag · "Drafts require clinician
+  review" · the verbatim out-of-scope line.
+- Spacing: Tailwind's 4px grid. Groups use 8px (`gap-2`); stacked blocks use 16–24px (`gap-4`–`gap-6`);
+  pane padding is 24–40px (`px-6`–`px-10`). Leave more space above a heading than below it.
+- Transcript rows are a fixed two-column grid: `grid-cols-[2.75rem_1fr]`. The number column is
+  right-aligned tabular mono, and highlighting never changes its width (**The Fixed Cell Rule**).
+- Desktop first (the use scene is a desk). Below 1024px the transcript pane stacks under the centre;
+  the rail stays.
+
+## Elevation & Depth
+
+Flat. Panes are separated by hairline seams and by tone (Panel Teal, Cool Paper, Card White), not
+by shadow. Only floating layers that genuinely sit above the page (popover, tooltip, toast,
+dropdown) get one soft shadow, the shadcn default with an offset and a blur. Cards inside panes use
+a 1px Hairline border and no shadow, and are never nested.
+
+## Shapes
+
+`--radius` is 0.375rem (6px); the scale is xs 3px, sm 4px, md 5px, lg 6px, xl 8px. Plaques (badges,
+citation tags, line-number plaques, DRAFT) use xs; buttons and inputs md; cards and panes lg. Never
+pills: shadcn's default `rounded-full` badge is replaced by the plaque radius.
+
+## Components
+
+All primitives are shadcn/ui (`radix-nova` style, Radix base) in `frontend/src/components/ui/`,
+restyled only through tokens. Product-specific variants live on the primitives, not in one-off classes.
+
+### Buttons
+`<Button>` variants: `default` (Signage Teal, the one primary action per view: Ask, Generate,
+Run evaluation), `outline` (secondary actions: Edit, Copy as Markdown), `ghost` (tertiary, toolbar),
+`destructive`, `link`. Height 32px (`default`), 28px (`sm`). Hover darkens the fill by 14% in OKLCH.
+Disabled is 50% opacity. While a request runs, keep the label and add a spinner (`Loader2Icon
+animate-spin`), and use `disabled`.
+
+### Chips
+`<Badge>` variants:
+- `cite`: the citation tag, `V4 · L13–14`, mono. Render it `asChild` around a `<button>` so it's
+  focusable; hover fills it with Wayfinding Yellow. Clicking opens the transcript at that visit and
+  plays the arrival.
+- `draft`: the DRAFT plaque. Always paired with a Draft Field segment reading "needs clinician
+  review" (see `App.tsx` for the two-segment markup).
+- `synthetic`: dashed hairline border, mono label caps, Muted Ink. Always on screen (rail, footer,
+  and any pane that shows patient data).
+- `success` / `fail`: eval pass/fail.
+- `outline`, `secondary`: neutral metadata such as visit type.
+
+### Cards / Containers
+shadcn `Card` for the answer, the not-found state and each SOAP section. 1px Hairline border, lg
+radius, Card White, no shadow. Never nest cards.
+
+### Inputs / Fields
+shadcn `Input` / `Textarea`: Control Edge border (3.2:1), md radius, Focus Teal ring on
+`:focus-visible`. Placeholder uses Muted Ink.
+
+### Navigation
+Rail: the visits list. The selected visit is a Cool Paper plaque on the teal panel, with Panel Teal
+text; the others are Panel Ink Muted, and hover is Panel Raised. Centre: shadcn `Tabs` for Ask |
+Draft note | Eval.
+
+### Cited transcript line (signature component)
+Markup: a row with `data-cited`, holding a `.cite-number` cell and a `.cite-text` cell (both
+classes are defined in `index.css`):
+```tsx
+<li data-cited="arriving" style={{ "--cite-index": i }} className="grid grid-cols-[2.75rem_1fr] items-baseline gap-x-2 px-2">
+  <span className="cite-number justify-self-end px-1.5 py-0.5">{line}</span>
+  <p className="cite-text text-reading rounded-xs px-2 py-1">…</p>
+</li>
+```
+- `data-cited="lit"`: highlighted, static (cited lines already in view, hover previews).
+- `data-cited="arriving"`: the arrival. The line-number plaque fills yellow (120ms). The wash
+  draws top-down at Cite Wash Strong (240ms, ease-out-quart), staggered 40ms per line via
+  `--cite-index`, then settles to Cite Wash over 1200ms. To replay it, remount the rows (change a `key`).
+- Order of events when a citation is opened: select the visit, scroll the first cited line to about
+  a third of the pane height (`scrollIntoView({ block: "center" })`, smooth unless reduced motion),
+  then set `arriving`.
+- `prefers-reduced-motion`: no draw and no settle; the lines are simply lit.
+- Colour is never the only signal: the line-number plaque also turns bold, and screen readers get
+  `aria-current="location"` on the first cited line (set this in the transcript view).
+
+### Motion tokens
+`--ease-out-quart` `cubic-bezier(0.25, 1, 0.5, 1)`; `--duration-micro` 120ms (hover, colour);
+`--duration-state` 200ms (tabs, panels, toasts); `--duration-arrive` 240ms (citation draw);
+`--duration-settle` 1200ms (wash settle). No page-load choreography and no entrance animations on
+content. Skeletons (`Skeleton`) mark loading regions; spinners only appear inside buttons.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep wayfinding yellow exclusive to citations (The One Marker Rule).
+- **Do** show SYNTHETIC DATA wherever patient data appears, using the `synthetic` badge.
+- **Do** label every note "DRAFT: needs clinician review" with the two-segment plaque, first in the note header.
+- **Do** render "Not found in the record" verbatim, in a calm neutral card.
+- **Do** use mono with tabular figures for line numbers, dates, IDs and scores, and the sans for everything else.
+- **Do** use the `text-reading` size for transcript lines, answers and note statements.
+- **Do** keep the footer's out-of-scope line verbatim: "Not covered: access controls, audit logs, HIPAA compliance, review by a real physician."
+
+### Don't:
+- **Don't** use purple gradients, glassmorphism, emoji, gradient text, or a dark theme.
+- **Don't** use yellow or amber for warnings, or red or amber on DRAFT.
+- **Don't** put kickers or eyebrows above headings, or section numbers.
+- **Don't** add pane shadows, nested cards, or a coloured bar down one side of a rounded box.
+- **Don't** use pill-shaped badges; plaques use the xs radius.
+- **Don't** write "HIPAA compliant" (or "-ready", "secure for PHI"), and never call this a demo.
+- **Don't** animate page loads or content entrances; the citation arrival is the one authored moment.

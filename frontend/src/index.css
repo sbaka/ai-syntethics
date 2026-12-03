@@ -1,130 +1,277 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+
+/*
+ * Design tokens: "hospital wayfinding for a record". See DESIGN.md for the rules.
+ * Light theme only. Raw values live in :root; @theme inline maps them to Tailwind utilities
+ * (bg-cite, text-draft-foreground, font-mono, text-reading, ease-out-quart, …).
+ */
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  /* Type */
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Fixed rem scale, ratio ~1.125. UI copy is text-sm; transcript and answers are text-reading. */
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.06em;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.35rem;
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.6rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6rem;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 2rem;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-micro: 120ms;
+  --duration-state: 200ms;
+  --duration-arrive: 240ms;
+  --duration-settle: 1200ms;
+
+  /* shadcn semantic colours */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Product colours */
+  --color-cite: var(--cite);
+  --color-cite-foreground: var(--cite-foreground);
+  --color-cite-wash: var(--cite-wash);
+  --color-cite-edge: var(--cite-edge);
+  --color-draft: var(--draft);
+  --color-draft-foreground: var(--draft-foreground);
+  --color-draft-muted: var(--draft-muted);
+  --color-draft-muted-foreground: var(--draft-muted-foreground);
+  --color-success: var(--success);
+  --color-success-wash: var(--success-wash);
+  --color-fail: var(--fail);
+  --color-fail-wash: var(--fail-wash);
+  --color-unsupported: var(--unsupported);
+
+  /* Radii: small, plaque-like. */
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.67);
+  --radius-md: calc(var(--radius) * 0.83);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.33);
+  --radius-2xl: calc(var(--radius) * 1.67);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.67);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
+  --radius: 0.375rem;
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  /* Ground and ink: cool paper, blue-black ink. */
+  --background: oklch(0.985 0.004 220);
+  --foreground: oklch(0.24 0.025 235);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.025 235);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.025 235);
+  --muted: oklch(0.958 0.007 220);
+  --muted-foreground: oklch(0.47 0.02 232);
+  --border: oklch(0.905 0.008 222);
+  --input: oklch(0.64 0.02 222);
+
+  /* Signage teal: actions, selection, focus. */
+  --primary: oklch(0.42 0.075 212);
+  --primary-foreground: oklch(0.99 0.004 210);
+  --secondary: oklch(0.948 0.016 208);
+  --secondary-foreground: oklch(0.33 0.06 214);
+  --accent: oklch(0.952 0.012 210);
+  --accent-foreground: oklch(0.24 0.025 235);
+  --ring: oklch(0.55 0.085 212);
+
+  --destructive: oklch(0.52 0.17 28);
+
+  /* Rail: the signage panel. Selected item = white plaque. */
+  --sidebar: oklch(0.31 0.05 216);
+  --sidebar-foreground: oklch(0.975 0.008 210);
+  --sidebar-muted-foreground: oklch(0.82 0.025 212);
+  --sidebar-primary: oklch(0.985 0.004 210);
+  --sidebar-primary-foreground: oklch(0.27 0.05 216);
+  --sidebar-accent: oklch(0.37 0.055 216);
+  --sidebar-accent-foreground: oklch(0.985 0.004 210);
+  --sidebar-border: oklch(0.4 0.045 216);
+  --sidebar-ring: oklch(0.985 0.004 210);
+
+  /* Wayfinding yellow: citations, and nothing else. */
+  --cite: oklch(0.87 0.15 93);
+  --cite-foreground: oklch(0.27 0.045 75);
+  --cite-wash: oklch(0.968 0.055 96);
+  --cite-wash-strong: oklch(0.93 0.1 95);
+  --cite-edge: oklch(0.78 0.13 88);
+
+  /* DRAFT plaque: prominent through fill and weight, calm through hue. */
+  --draft: oklch(0.31 0.05 216);
+  --draft-foreground: oklch(0.985 0.004 210);
+  --draft-muted: oklch(0.94 0.018 212);
+  --draft-muted-foreground: oklch(0.3 0.05 216);
+
+  /* Eval and note states. */
+  --success: oklch(0.48 0.11 158);
+  --success-wash: oklch(0.955 0.035 158);
+  --fail: oklch(0.52 0.17 28);
+  --fail-wash: oklch(0.958 0.025 28);
+  --unsupported: oklch(0.5 0.12 45);
+
+  /* Data series: a teal ramp. */
+  --chart-1: oklch(0.42 0.075 212);
+  --chart-2: oklch(0.55 0.08 205);
+  --chart-3: oklch(0.68 0.07 198);
+  --chart-4: oklch(0.8 0.05 195);
+  --chart-5: oklch(0.31 0.05 216);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-sm text-foreground;
+  }
+  ::selection {
+    background: oklch(0.88 0.05 210);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  code,
+  kbd,
+  samp,
+  .font-mono {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/*
+ * Signature move: cited transcript lines light up.
+ * Markup: a line row with data-cited, holding a .cite-number cell and a .cite-text cell.
+ * Set data-cited="arriving" when a citation is opened (it draws the wash top-down, then settles),
+ * data-cited="lit" for lines that stay highlighted without replaying the arrival.
+ */
+@layer components {
+  .cite-number {
+    @apply rounded-xs font-mono text-xs text-muted-foreground tabular-nums;
+    transition:
+      background-color var(--duration-micro) var(--ease-out-quart),
+      color var(--duration-micro) var(--ease-out-quart);
+  }
+  .cite-text {
+    background-image: linear-gradient(var(--cite-tint), var(--cite-tint));
+    background-repeat: no-repeat;
+    background-size: 100% 0%;
+  }
+  [data-cited] > .cite-number {
+    background-color: var(--cite);
+    color: var(--cite-foreground);
+    font-weight: 700;
+  }
+  [data-cited] > .cite-text {
+    --cite-tint: var(--cite-wash);
+    background-size: 100% 100%;
+  }
+  [data-cited="arriving"] > .cite-text {
+    animation:
+      cite-draw var(--duration-arrive) var(--ease-out-quart) both,
+      cite-settle var(--duration-settle) var(--ease-out-quart) both;
+    animation-delay:
+      calc(var(--cite-index, 0) * 40ms),
+      calc(var(--cite-index, 0) * 40ms + var(--duration-arrive));
+  }
+}
+
+/* Registered so the tint interpolates (a plain custom property would snap). */
+@property --cite-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@keyframes cite-draw {
+  from {
+    --cite-tint: var(--cite-wash-strong);
+    background-size: 100% 0%;
+  }
+  to {
+    --cite-tint: var(--cite-wash-strong);
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes cite-settle {
+  from {
+    --cite-tint: var(--cite-wash-strong);
+  }
+  to {
+    --cite-tint: var(--cite-wash);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cited="arriving"] > .cite-text {
+    animation: none;
+    background-size: 100% 100%;
+  }
+  .cite-number {
+    transition: none;
+  }
 }
