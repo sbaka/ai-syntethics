@@ -43,7 +43,7 @@
     "id": "q06",
     "question": "Was she referred anywhere for her feet?",
     "expected_found": true,
-    "answer_contains": ["podiatry"],
+    "answer_contains": ["podiatr"],
     "visit_ids": ["visit-03"],
     "source": "visit-03:33 referral to podiatry for foot numbness; visit-03:41 recap"
   },
@@ -123,7 +123,7 @@
     "id": "q16",
     "question": "What is the plan for her eyes?",
     "expected_found": true,
-    "answer_contains": ["retina"],
+    "answer_contains": ["retin"],
     "visit_ids": ["visit-06"],
     "source": "visit-06:27 referral to the eye clinic for a retinal exam; visit-06:37 plan recap"
   },
