@@ -60,13 +60,3 @@ export function WorkspaceTabs({
     </Tabs>
   )
 }
-
-/** A view's resting state before it has anything to show. */
-export function ViewIntro({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex max-w-prose flex-col gap-2 px-10 pt-10 pb-8">
-      <h2 className="text-2xl font-bold tracking-tight text-balance">{title}</h2>
-      <div className="text-reading text-muted-foreground">{children}</div>
-    </section>
-  )
-}

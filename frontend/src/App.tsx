@@ -1,26 +1,30 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 
 import { AskView } from "@/components/ask/AskView"
+import { EvalView } from "@/components/eval/EvalView"
 import { NoteView } from "@/components/notes/NoteView"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { PatientRail } from "@/components/workspace/PatientRail"
 import { SafetyFooter } from "@/components/workspace/SafetyFooter"
 import { TranscriptPane } from "@/components/workspace/TranscriptPane"
-import { ViewIntro, WorkspaceTabs, type WorkspaceTab } from "@/components/workspace/WorkspaceTabs"
+import { WorkspaceTabs, type WorkspaceTab } from "@/components/workspace/WorkspaceTabs"
 import { loadPatient, loadVisits, newestFirst } from "@/lib/record"
 import { useRequest } from "@/lib/use-request"
 import { AskProvider } from "@/state/ask"
+import { EvalProvider } from "@/state/eval"
 import { NoteProvider } from "@/state/note"
 import { SelectionProvider, useSelection } from "@/state/selection"
 
 export default function App() {
   return (
     <SelectionProvider>
-      {/* Above the panel group, so the Ask and Draft note views keep their state across tab switches
+      {/* Above the panel group, so the Ask, Draft note and Evaluation views keep their state across tab switches
           and layout changes. */}
       <AskProvider>
         <NoteProvider>
-          <Workspace />
+          <EvalProvider>
+            <Workspace />
+          </EvalProvider>
         </NoteProvider>
       </AskProvider>
     </SelectionProvider>
@@ -64,14 +68,7 @@ function Workspace() {
             onValueChange={setTab}
             ask={<AskView />}
             note={<NoteView visits={visits} />}
-            evaluation={
-              <ViewIntro title="Evaluation">
-                <p>
-                  Twenty fixed questions measure how often answers are correct and cite the right lines,
-                  including questions the record can’t answer.
-                </p>
-              </ViewIntro>
-            }
+            evaluation={<EvalView />}
           />
         </ResizablePanel>
         <ResizableHandle />
