@@ -15,10 +15,11 @@ backend/.cache/
 node_modules/
 dist/
 
-# tooling
+# local planning notes and tooling
 .superpowers/
+docs/superpowers/
+.impeccable/
+
+# OS files
 .DS_Store
 Thumbs.db
-
-# design tooling (local)
-.impeccable/

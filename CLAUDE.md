@@ -1,10 +1,38 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for working in this repository.
 
-## Status
+## Commands
 
-The repository has no code yet. Once a build, lint and test setup exists, add its commands here, including how to run a single test. Planned language: Python.
+Run from the repo root (PowerShell; on bash, `cp` replaces `Copy-Item`).
+
+```powershell
+# One-time setup
+Copy-Item .env.example .env          # then fill in CF_ACCOUNT_ID and CF_API_TOKEN
+npm install; npm --prefix frontend install
+uv --directory backend sync
+
+# Run (API :8000 + web :5173)
+npm run dev
+uv --directory backend run uvicorn app.main:app --reload   # backend only
+npm --prefix frontend run dev                              # frontend only
+
+# Evaluation (needs credentials; writes eval/results/latest.json)
+uv --directory backend run python -m app.eval
+uv --directory backend run python -m app.eval --calibrate  # retrieval only; rewrites not_found_threshold in config.py
+
+# Regenerate frontend API types (backend must be running)
+npm run gen:api
+
+# Lint and typecheck
+uv --directory backend run ruff check .
+uv --directory backend run mypy app
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+```
+
+There are no unit tests by design. The 20-question eval is the project's measurement.
 
 ## What this project is
 
@@ -12,7 +40,7 @@ A clinical notes assistant that runs on **synthetic** patient data. It has three
 
 1. **Transcript → draft note.** It turns a visit transcript into a structured SOAP note. Every generated note is labelled **DRAFT, needs clinician review**.
 2. **Cited Q&A over the record (RAG).** It answers questions about a patient's past visits, such as "when did we last change this medication?". Each answer gives the source visit and highlights the transcript line(s) it came from. If the record doesn't contain the answer, it returns **"not found"** and does not guess.
-3. **Evaluation set.** About 20 questions with known answers. 3–4 of them are deliberately not in the record, to test the "not found" path. The eval runs from one command and records the score. That score is the headline result, so keep it reproducible and publish it in the README.
+3. **Evaluation set.** About 20 questions with known answers. 3–4 of them are deliberately not in the record, to test the "not found" path. The eval runs from one command and records the score. That score is the headline result, so keep it reproducible and keep the README table in sync with `eval/results/latest.json`.
 
 ## Data
 
@@ -21,9 +49,11 @@ A clinical notes assistant that runs on **synthetic** patient data. It has three
 
 ## Required framing (UI, README, docs)
 
-- Out of scope, stated in a single line: access controls, audit logs, HIPAA compliance, and review by a real physician. Do not build these. Say once that they are not covered.
+- Keep the **"SYNTHETIC DATA"** notice wherever patient data appears, and the **"DRAFT: needs clinician review"** label on every generated note.
+- Out of scope, stated in one line, verbatim: "Not covered: access controls, audit logs, HIPAA compliance, review by a real physician." Do not build these.
 - **Never write "HIPAA compliant"** or anything that suggests it (e.g. "HIPAA-ready", "secure for PHI").
-- Present the project as a standalone public repo. Don't mention where the brief came from or call it a demo or practice project. Keep the synthetic-data notice, the DRAFT label and the out-of-scope line, because they are honest limits and must stay.
+- The not-found string is exactly "Not found in the record".
+- All AI calls go through `backend/app/ai/cloudflare.py`. Secrets come from `.env` only. Never log transcript text.
 
 ## Design rules that span components
 

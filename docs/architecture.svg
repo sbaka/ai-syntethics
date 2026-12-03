@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Clinical Notes Assistant architecture</title>
+  <desc id="d">The React UI calls FastAPI through the Vite proxy. FastAPI serves the record, the hybrid index, cited Q&amp;A, draft notes and the eval runner. All model calls go through one client to Cloudflare Workers AI.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4f6470"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#17566a"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="720" fill="#f5f9fa"/>
+
+  <!-- Top row -->
+  <g>
+    <rect x="40" y="40" width="300" height="84" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="190" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2b36">Browser</text>
+    <text x="190" y="102" text-anchor="middle" font-size="14" fill="#4f6470">React UI · Ask, Draft note, Evaluation</text>
+
+    <rect x="470" y="40" width="300" height="84" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="620" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2b36">Vite proxy</text>
+    <text x="620" y="102" text-anchor="middle" font-size="14" fill="#4f6470">:5173 forwards /api to :8000</text>
+
+    <rect x="900" y="40" width="300" height="84" rx="8" fill="#17566a"/>
+    <text x="1050" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#f4fafb">FastAPI</text>
+    <text x="1050" y="102" text-anchor="middle" font-size="14" fill="#cfe4ea">/api/ask · /api/notes · /api/eval</text>
+  </g>
+  <line x1="342" y1="82" x2="466" y2="82" stroke="#4f6470" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="772" y1="82" x2="896" y2="82" stroke="#4f6470" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Fan-out from FastAPI -->
+  <g fill="none" stroke="#4f6470" stroke-width="2">
+    <line x1="1050" y1="126" x2="1050" y2="170"/>
+    <line x1="115" y1="170" x2="1115" y2="170"/>
+    <line x1="115" y1="170" x2="115" y2="206" marker-end="url(#arrow)"/>
+    <line x1="370" y1="170" x2="370" y2="206" marker-end="url(#arrow)"/>
+    <line x1="695" y1="170" x2="695" y2="206" marker-end="url(#arrow)"/>
+    <line x1="925" y1="170" x2="925" y2="206" marker-end="url(#arrow)"/>
+    <line x1="1115" y1="170" x2="1115" y2="206" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Record -->
+  <g>
+    <rect x="40" y="210" width="150" height="270" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="115" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2b36">Record</text>
+    <text x="115" y="262" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#4f6470">data/</text>
+    <g font-size="14" text-anchor="middle" fill="#1d4f5e">
+      <rect x="55" y="282" width="120" height="44" rx="6" fill="#e1eff2"/>
+      <text x="115" y="309">1 patient</text>
+      <rect x="55" y="350" width="120" height="44" rx="6" fill="#e1eff2"/>
+      <text x="115" y="377">6 visits</text>
+      <rect x="55" y="418" width="120" height="44" rx="6" fill="#e1eff2"/>
+      <text x="115" y="445">numbered lines</text>
+    </g>
+  </g>
+
+  <!-- HybridIndex -->
+  <g>
+    <rect x="210" y="210" width="320" height="270" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="370" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2b36">HybridIndex</text>
+    <text x="370" y="262" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#4f6470">retrieval/index.py</text>
+    <g font-size="14" text-anchor="middle" fill="#1d4f5e">
+      <rect x="225" y="282" width="135" height="44" rx="6" fill="#e1eff2"/>
+      <text x="292" y="309">BM25</text>
+      <rect x="380" y="282" width="135" height="44" rx="6" fill="#e1eff2"/>
+      <text x="447" y="309">embeddings</text>
+      <rect x="225" y="352" width="290" height="44" rx="6" fill="#e1eff2"/>
+      <text x="370" y="379">RRF fusion · top 20</text>
+      <rect x="225" y="422" width="290" height="44" rx="6" fill="#e1eff2"/>
+      <text x="370" y="449">reranker · top 6</text>
+    </g>
+    <g fill="none" stroke="#17566a" stroke-width="1.8">
+      <line x1="292" y1="327" x2="292" y2="349" marker-end="url(#arrow-light)"/>
+      <line x1="447" y1="327" x2="447" y2="349" marker-end="url(#arrow-light)"/>
+      <line x1="370" y1="397" x2="370" y2="419" marker-end="url(#arrow-light)"/>
+    </g>
+  </g>
+
+  <!-- Q&A -->
+  <g>
+    <rect x="570" y="210" width="250" height="270" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="695" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2b36">Cited Q&amp;A</text>
+    <text x="695" y="262" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#4f6470">qa.py</text>
+    <g font-size="14" text-anchor="middle">
+      <rect x="585" y="282" width="220" height="44" rx="6" fill="#e1eff2"/>
+      <text x="695" y="309" fill="#1d4f5e">1  gate on rerank score</text>
+      <rect x="585" y="352" width="220" height="44" rx="6" fill="#e1eff2"/>
+      <text x="695" y="379" fill="#1d4f5e">2  generate JSON answer</text>
+      <rect x="585" y="422" width="220" height="44" rx="6" fill="#faeeb8" stroke="#e0b93a" stroke-width="1.5"/>
+      <text x="695" y="449" fill="#4a3a10" font-weight="600">3  validate citations</text>
+    </g>
+    <g fill="none" stroke="#17566a" stroke-width="1.8">
+      <line x1="695" y1="327" x2="695" y2="349" marker-end="url(#arrow-light)"/>
+      <line x1="695" y1="397" x2="695" y2="419" marker-end="url(#arrow-light)"/>
+    </g>
+  </g>
+  <!-- Q&A retrieves from the index -->
+  <line x1="568" y1="370" x2="532" y2="370" stroke="#4f6470" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Draft notes -->
+  <g>
+    <rect x="840" y="210" width="170" height="270" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="925" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2b36">Draft notes</text>
+    <text x="925" y="262" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#4f6470">notes.py</text>
+    <g font-size="14" text-anchor="middle" fill="#1d4f5e">
+      <rect x="855" y="282" width="140" height="44" rx="6" fill="#e1eff2"/>
+      <text x="925" y="309">SOAP sections</text>
+      <rect x="855" y="352" width="140" height="44" rx="6" fill="#e1eff2"/>
+      <text x="925" y="379">source lines</text>
+      <rect x="855" y="422" width="140" height="44" rx="6" fill="#faeeb8" stroke="#e0b93a" stroke-width="1.5"/>
+      <text x="925" y="449" fill="#4a3a10" font-weight="600">flag unsupported</text>
+    </g>
+  </g>
+
+  <!-- Eval runner -->
+  <g>
+    <rect x="1030" y="210" width="170" height="270" rx="8" fill="#ffffff" stroke="#c9d6db" stroke-width="1.5"/>
+    <text x="1115" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2b36">Eval runner</text>
+    <text x="1115" y="262" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#4f6470">eval/runner.py</text>
+    <g font-size="14" text-anchor="middle" fill="#1d4f5e">
+      <rect x="1045" y="282" width="140" height="44" rx="6" fill="#e1eff2"/>
+      <text x="1115" y="309">20 questions</text>
+      <rect x="1045" y="352" width="140" height="44" rx="6" fill="#e1eff2"/>
+      <text x="1115" y="379">same Q&amp;A path</text>
+      <rect x="1045" y="422" width="140" height="44" rx="6" fill="#e1eff2"/>
+      <text x="1115" y="449">exact-match score</text>
+    </g>
+  </g>
+
+  <!-- To Workers AI -->
+  <g fill="none" stroke="#4f6470" stroke-width="2">
+    <line x1="370" y1="482" x2="370" y2="556" marker-end="url(#arrow)"/>
+    <line x1="695" y1="482" x2="695" y2="556" marker-end="url(#arrow)"/>
+    <line x1="925" y1="482" x2="925" y2="556" marker-end="url(#arrow)"/>
+  </g>
+  <text x="532" y="524" text-anchor="middle" font-size="14" fill="#4f6470">ai/cloudflare.py · one REST client</text>
+
+  <!-- Cloudflare Workers AI -->
+  <g>
+    <rect x="130" y="560" width="980" height="130" rx="10" fill="#0f3a47"/>
+    <text x="150" y="590" font-size="18" font-weight="700" fill="#f4fafb">Cloudflare Workers AI</text>
+    <g font-family="Consolas, 'Courier New', monospace">
+      <rect x="150" y="606" width="300" height="64" rx="6" fill="#1c4f5e"/>
+      <text x="300" y="632" text-anchor="middle" font-size="16" font-weight="700" fill="#f4fafb">bge-m3</text>
+      <text x="300" y="653" text-anchor="middle" font-size="13" fill="#cfe4ea">@cf/baai · embeddings</text>
+
+      <rect x="465" y="606" width="300" height="64" rx="6" fill="#1c4f5e"/>
+      <text x="615" y="632" text-anchor="middle" font-size="16" font-weight="700" fill="#f4fafb">bge-reranker-base</text>
+      <text x="615" y="653" text-anchor="middle" font-size="13" fill="#cfe4ea">@cf/baai · reranking</text>
+
+      <rect x="780" y="606" width="300" height="64" rx="6" fill="#1c4f5e"/>
+      <text x="930" y="632" text-anchor="middle" font-size="16" font-weight="700" fill="#f4fafb">llama-3.3-70b-instruct-fp8-fast</text>
+      <text x="930" y="653" text-anchor="middle" font-size="13" fill="#cfe4ea">@cf/meta · answers and notes</text>
+    </g>
+  </g>
+</svg>
