@@ -11,6 +11,19 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    // The note editor (Plate and its Markdown parser, about 1 MB minified) is its own lazy chunk,
+    // loaded the first time Edit is used, so the limit is raised for that chunk alone.
+    chunkSizeWarningLimit: 1100,
+    rolldownOptions: {
+      onwarn(warning, warn) {
+        // react-compiler-runtime (a Plate dependency) opens with "use no memo", a hint for the React
+        // Compiler that bundling drops harmlessly; this app doesn't use the compiler.
+        if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.id?.includes('react-compiler-runtime')) return
+        warn(warning)
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {
