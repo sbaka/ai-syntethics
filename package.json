@@ -1,0 +1,15 @@
+{
+  "name": "clinical-notes-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local clinical-notes assistant: cited Q&A and draft SOAP notes over a synthetic patient record.",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors blue,green \"uv --directory backend run uvicorn app.main:app --reload\" \"npm --prefix frontend run dev\"",
+    "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o frontend/src/lib/api-types.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
+  }
+}
