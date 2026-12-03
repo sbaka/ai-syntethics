@@ -47,6 +47,8 @@ export function AskView() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    // The Ask button disables itself once the request starts; keep focus in the question box.
+    keepFocus()
     submit(draft)
   }
 
