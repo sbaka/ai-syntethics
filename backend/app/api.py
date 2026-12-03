@@ -1,9 +1,15 @@
 """HTTP routes under ``/api``."""
 
-from fastapi import APIRouter
+from typing import Annotated
 
-from app.models import Patient, Visit, VisitSummary
+from fastapi import APIRouter, Depends, HTTPException
+
+from app.ai.cloudflare import CloudflareAI, get_ai
+from app.config import settings
+from app.models import AskRequest, AskResponse, Patient, Visit, VisitSummary
+from app.qa import answer
 from app.record import get_visit, load_patient, load_visits
+from app.retrieval.index import HybridIndex, get_index
 
 router = APIRouter(prefix="/api")
 
@@ -24,3 +30,15 @@ def visits() -> list[VisitSummary]:
 @router.get("/visits/{visit_id}")
 def visit(visit_id: str) -> Visit:
     return get_visit(visit_id)
+
+
+@router.post("/ask")
+async def ask(
+    body: AskRequest,
+    index: Annotated[HybridIndex, Depends(get_index)],
+    ai: Annotated[CloudflareAI, Depends(get_ai)],
+) -> AskResponse:
+    question = body.question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="Question is empty")
+    return await answer(question, index, ai, settings.not_found_threshold)
