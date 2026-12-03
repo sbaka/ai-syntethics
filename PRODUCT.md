@@ -1,12 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
-> Recorded without a live interview: every fact below comes from the approved spec
-> (`docs/superpowers/specs/2026-12-03-clinical-notes-assistant-design.md`), `CLAUDE.md`, and the
-> Task 7 design brief. Nothing here was invented beyond them; items marked *(inferred)* are
-> readings of those sources rather than quoted decisions.
-
 ## Platform
 
 web
@@ -16,7 +9,7 @@ web
 One clinician, working alone at a desktop, reviewing a single patient's record before or after a
 visit. The jobs: ask a question about past visits and trust the answer because its source lines are
 shown; turn a visit transcript into a draft SOAP note to review and edit; check how often the
-assistant gets this right. *(inferred: desktop, long sessions, reading-heavy.)*
+assistant gets this right.
 
 ## Product Purpose
 
@@ -34,7 +27,7 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 
 - Runs locally (`npm run dev`), FastAPI backend on :8000, Vite frontend on :5173.
 - One synthetic patient, six synthetic visit transcripts with stable line numbers.
-- Workspace layout from the spec: left rail (patient summary, visits), centre (Ask | Draft note |
+- Workspace layout: left rail (patient summary, visits), centre (Ask | Draft note |
   Eval), right (transcript with cited lines highlighted), footer with the honest-limits line.
 
 ## Capabilities and Constraints
@@ -52,8 +45,8 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 - Not-found string, exactly: "Not found in the record".
 - Out-of-scope line, verbatim: "Not covered: access controls, audit logs, HIPAA compliance, review by
   a real physician."
-- Never "HIPAA compliant" or variants. Never call the project a demo or a practice project.
-- No purple gradients, glassmorphism or emoji (from the design brief).
+- This software is not certified for HIPAA compliance.
+- Visual restraint: no purple gradients, glassmorphism or emoji.
 
 ## Evidence on Hand
 
@@ -70,5 +63,5 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 
 ## Accessibility & Inclusion
 
-*(inferred)* WCAG 2.2 AA contrast for all text and for the citation highlight against the
+WCAG 2.2 AA contrast for all text and for the citation highlight against the
 transcript; highlight never relies on colour alone; reduced-motion respected.

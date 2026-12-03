@@ -19,3 +19,6 @@ dist/
 .superpowers/
 .DS_Store
 Thumbs.db
+
+# design tooling (local)
+.impeccable/

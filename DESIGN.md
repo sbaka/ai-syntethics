@@ -242,7 +242,7 @@ DATA). It is never a kicker or eyebrow above a heading.
 
 ## Layout
 
-The workspace from the spec: **rail | centre | transcript**, then a footer strip.
+The workspace: **rail | centre | transcript**, then a footer strip.
 - Rail: 240px (`w-60`), Panel Teal, full height. Patient summary, then the visits list.
 - Centre and transcript panes: shadcn `ResizablePanelGroup`, divided by a 1px Hairline seam
   (the handle), not by gaps or shadows. The transcript pane is Card White, the centre is Cool Paper.
@@ -318,8 +318,8 @@ classes are defined in `index.css`):
 - `data-cited="arriving"`: the arrival. The line-number plaque fills yellow (120ms). The wash
   draws top-down at Cite Wash Strong (240ms, ease-out-quart), staggered 40ms per line via
   `--cite-index`, then settles to Cite Wash over 1200ms. To replay it, remount the rows (change a `key`).
-- Order of events when a citation is opened: select the visit, scroll the first cited line to about
-  a third of the pane height (`scrollIntoView({ block: "center" })`, smooth unless reduced motion),
+- Order of events when a citation is opened: select the visit, scroll the first cited line to the
+  centre of the pane (`scrollIntoView({ block: "center" })`, smooth unless reduced motion),
   then set `arriving`.
 - `prefers-reduced-motion`: no draw and no settle; the lines are simply lit.
 - Colour is never the only signal: the line-number plaque also turns bold, and screen readers get
@@ -348,5 +348,4 @@ content. Skeletons (`Skeleton`) mark loading regions; spinners only appear insid
 - **Don't** put kickers or eyebrows above headings, or section numbers.
 - **Don't** add pane shadows, nested cards, or a coloured bar down one side of a rounded box.
 - **Don't** use pill-shaped badges; plaques use the xs radius.
-- **Don't** write "HIPAA compliant" (or "-ready", "secure for PHI"), and never call this a demo.
 - **Don't** animate page loads or content entrances; the citation arrival is the one authored moment.
