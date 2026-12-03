@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "question": "When did we last change her diabetes medication, and what was the change?",
+    "expected_found": true,
+    "answer_contains": ["1000"],
+    "visit_ids": ["visit-03"],
+    "source": "visit-03:11 metformin ER increased to 1000 mg twice a day (visit-05:23 and visit-06:21 keep it unchanged)"
+  },
+  {
+    "id": "q02",
+    "question": "What was her most recent A1c?",
+    "expected_found": true,
+    "answer_contains": ["6.8"],
+    "visit_ids": ["visit-06"],
+    "source": "visit-06:7 A1c 6.8%"
+  },
+  {
+    "id": "q03",
+    "question": "Why was lisinopril stopped?",
+    "expected_found": true,
+    "answer_contains": ["cough"],
+    "visit_ids": ["visit-05"],
+    "source": "visit-05:13 dry cough attributed to lisinopril; visit-05:15 switch to losartan"
+  },
+  {
+    "id": "q04",
+    "question": "What is she allergic to?",
+    "expected_found": true,
+    "answer_contains": ["penicillin"],
+    "visit_ids": ["visit-01"],
+    "source": "visit-01:26-27 penicillin allergy (hives)"
+  },
+  {
+    "id": "q05",
+    "question": "Has her Glucophage dose changed?",
+    "expected_found": true,
+    "answer_contains": ["1000"],
+    "visit_ids": ["visit-02", "visit-03"],
+    "source": "visit-02:4 Glucophage named as her metformin; visit-03:11 metformin ER increased to 1000 mg twice a day"
+  },
+  {
+    "id": "q06",
+    "question": "Was she referred anywhere for her feet?",
+    "expected_found": true,
+    "answer_contains": ["podiatry"],
+    "visit_ids": ["visit-03"],
+    "source": "visit-03:33 referral to podiatry for foot numbness; visit-03:41 recap"
+  },
+  {
+    "id": "q07",
+    "question": "What was the strep test result?",
+    "expected_found": true,
+    "answer_contains": ["negative"],
+    "visit_ids": ["visit-04"],
+    "source": "visit-04:19 rapid strep test negative"
+  },
+  {
+    "id": "q08",
+    "question": "Why were no antibiotics given for her sore throat?",
+    "expected_found": true,
+    "answer_contains": ["negative"],
+    "visit_ids": ["visit-04"],
+    "source": "visit-04:21 negative strep test, viral sore throat"
+  },
+  {
+    "id": "q09",
+    "question": "What was her blood pressure at her first visit?",
+    "expected_found": true,
+    "answer_contains": ["148", "92"],
+    "visit_ids": ["visit-01"],
+    "source": "visit-01:21 blood pressure 148/92"
+  },
+  {
+    "id": "q10",
+    "question": "What was her most recent blood pressure reading?",
+    "expected_found": true,
+    "answer_contains": ["128", "80"],
+    "visit_ids": ["visit-06"],
+    "source": "visit-06:11 blood pressure 128/80"
+  },
+  {
+    "id": "q11",
+    "question": "Which blood pressure medication is she taking now?",
+    "expected_found": true,
+    "answer_contains": ["losartan"],
+    "visit_ids": ["visit-05", "visit-06"],
+    "source": "visit-05:15 switched to losartan 50 mg; visit-06:21 continue the losartan"
+  },
+  {
+    "id": "q12",
+    "question": "What dose of losartan was she started on?",
+    "expected_found": true,
+    "answer_contains": ["50"],
+    "visit_ids": ["visit-05"],
+    "source": "visit-05:15 losartan 50 mg once a day"
+  },
+  {
+    "id": "q13",
+    "question": "Which statin was she started on?",
+    "expected_found": true,
+    "answer_contains": ["atorvastatin"],
+    "visit_ids": ["visit-05"],
+    "source": "visit-05:27 atorvastatin 20 mg once a day"
+  },
+  {
+    "id": "q14",
+    "question": "Why was she started on a statin?",
+    "expected_found": true,
+    "answer_contains": ["142"],
+    "visit_ids": ["visit-05"],
+    "source": "visit-05:25 LDL 142; visit-05:27 statin recommended with diabetes and LDL 142"
+  },
+  {
+    "id": "q15",
+    "question": "What dose of metformin was she started on?",
+    "expected_found": true,
+    "answer_contains": ["500"],
+    "visit_ids": ["visit-01"],
+    "source": "visit-01:35 metformin 500 mg twice a day; visit-01:49 recap"
+  },
+  {
+    "id": "q16",
+    "question": "What is the plan for her eyes?",
+    "expected_found": true,
+    "answer_contains": ["retina"],
+    "visit_ids": ["visit-06"],
+    "source": "visit-06:27 referral to the eye clinic for a retinal exam; visit-06:37 plan recap"
+  },
+  {
+    "id": "q17",
+    "question": "Is she up to date on her vaccines?",
+    "expected_found": false,
+    "answer_contains": [],
+    "visit_ids": [],
+    "source": "absent: vaccines are never mentioned"
+  },
+  {
+    "id": "q18",
+    "question": "Does she smoke?",
+    "expected_found": false,
+    "answer_contains": [],
+    "visit_ids": [],
+    "source": "absent: smoking status is never mentioned"
+  },
+  {
+    "id": "q19",
+    "question": "Is there any family history of cancer?",
+    "expected_found": false,
+    "answer_contains": [],
+    "visit_ids": [],
+    "source": "absent: family history at visit-01:14 covers diabetes and blood pressure only; cancer is never mentioned"
+  },
+  {
+    "id": "q20",
+    "question": "What insulin dose is she on?",
+    "expected_found": false,
+    "answer_contains": [],
+    "visit_ids": [],
+    "source": "absent: insulin is never mentioned"
+  }
+]

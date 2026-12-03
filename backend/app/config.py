@@ -28,7 +28,9 @@ class Settings(BaseSettings):
     model_embed: str = "@cf/baai/bge-m3"
     model_rerank: str = "@cf/baai/bge-reranker-base"
 
-    # Minimum rerank score for an answer to count as found. Calibrated in Task 6.
+    # Minimum top rerank score (raw logit) before the model is asked to answer; below it the
+    # answer is "not found". Set by `uv run python -m app.eval --calibrate`, which rewrites
+    # the value on the next line.
     not_found_threshold: float = 0.0
 
     data_dir: Path = REPO_ROOT / "data"

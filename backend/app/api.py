@@ -1,14 +1,21 @@
 """HTTP routes under ``/api``."""
 
-from typing import Annotated
+import asyncio
+import logging
+from collections.abc import AsyncIterator
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
+from sse_starlette import EventSourceResponse
 
-from app.ai.cloudflare import CloudflareAI, get_ai
+from app.ai.cloudflare import CloudflareAI, CloudflareNotConfigured, get_ai
 from app.config import settings
+from app.eval.runner import load_latest, run_eval
 from app.models import (
     AskRequest,
     AskResponse,
+    EvalItemResult,
+    EvalSummary,
     NoteRequest,
     NoteResponse,
     Patient,
@@ -20,7 +27,17 @@ from app.qa import answer
 from app.record import get_visit, load_patient, load_visits
 from app.retrieval.index import HybridIndex, get_index
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api")
+
+# One evaluation at a time across the process. The run is a task that holds the lock until
+# it finishes, so a client that disconnects mid-stream doesn't free the lock early and the
+# results are still written.
+eval_lock = asyncio.Lock()
+_eval_tasks: set[asyncio.Task[None]] = set()
+
+EvalEvent = tuple[Literal["item", "done", "error"], str]
 
 
 @router.get("/patient")
@@ -61,3 +78,54 @@ async def notes(body: NoteRequest, ai: Annotated[CloudflareAI, Depends(get_ai)])
     if not turns:
         raise HTTPException(status_code=422, detail="Transcript is empty")
     return await draft_note(turns, None, ai)
+
+
+@router.get("/eval/latest")
+def eval_latest() -> EvalSummary:
+    summary = load_latest()
+    if summary is None:
+        raise HTTPException(status_code=404, detail="No evaluation results yet")
+    return summary
+
+
+async def _run_eval_task(
+    index: HybridIndex, ai: CloudflareAI, queue: asyncio.Queue[EvalEvent | None]
+) -> None:
+    """Run the eval, pushing ``item`` and ``done`` events; release the lock when finished."""
+    try:
+
+        async def on_item(item: EvalItemResult) -> None:
+            await queue.put(("item", item.model_dump_json()))
+
+        summary = await run_eval(index, ai, settings.not_found_threshold, on_item)
+        await queue.put(("done", summary.model_dump_json()))
+    except CloudflareNotConfigured:
+        await queue.put(("error", '{"detail": "Cloudflare credentials not configured"}'))
+    except Exception as exc:
+        logger.error("eval run failed: %s", type(exc).__name__)
+        await queue.put(("error", '{"detail": "Evaluation failed"}'))
+    finally:
+        eval_lock.release()
+        await queue.put(None)
+
+
+@router.post("/eval/run")
+async def eval_run(
+    index: Annotated[HybridIndex, Depends(get_index)],
+    ai: Annotated[CloudflareAI, Depends(get_ai)],
+) -> EventSourceResponse:
+    """Stream the eval as SSE: one ``item`` event per question, then ``done``."""
+    if eval_lock.locked():
+        raise HTTPException(status_code=409, detail="An evaluation is already running")
+    await eval_lock.acquire()  # uncontended, so this doesn't yield
+    queue: asyncio.Queue[EvalEvent | None] = asyncio.Queue()
+    task = asyncio.create_task(_run_eval_task(index, ai, queue))
+    _eval_tasks.add(task)
+    task.add_done_callback(_eval_tasks.discard)
+
+    async def events() -> AsyncIterator[dict[str, str]]:
+        while (event := await queue.get()) is not None:
+            name, data = event
+            yield {"event": name, "data": data}
+
+    return EventSourceResponse(events())
