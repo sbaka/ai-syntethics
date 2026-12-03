@@ -42,14 +42,13 @@ export function CitationChip({ citation }: { citation: Citation }) {
               active && "bg-cite! font-semibold",
             )}
           >
-            {visitShortLabel(citation.visit_id)}
-            <span aria-hidden className="text-cite-foreground/60">
-              ·
+            {/* One inline span, so the spaces around the dot survive in the accessible name. */}
+            <span>
+              {visitShortLabel(citation.visit_id)} <span className="text-cite-foreground/60">·</span> L{range}
             </span>
-            L{range}
             {/* The accessible name keeps the visible text and adds what the tooltip shows. */}
             <span className="sr-only">
-              , {visitLabel(citation.visit_id)}, {citation.visit_date}
+              ({visitLabel(citation.visit_id)}, {citation.visit_date})
             </span>
           </button>
         </Badge>

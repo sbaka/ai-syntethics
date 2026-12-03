@@ -71,7 +71,7 @@ function NotFoundCard({ response }: { response: AskResponse }) {
 export function AnswerLoading() {
   return (
     <ResultCard aria-busy="true" aria-label="Answer">
-      <p role="status" className="text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Searching the visits…
       </p>
       <div className="flex flex-col gap-2.5" aria-hidden>

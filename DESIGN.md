@@ -359,10 +359,14 @@ Built in `frontend/src/components/ask/` (`AskView`, `AnswerCard`, `CitationChip`
   then the result: the question as a Heading 3 at the `text-lg` step, and one result card.
 - Empty: "Try a question from the record" and four suggested questions from the evaluation set,
   as full-width Teal Tint rows with a trailing arrow. Clicking one asks it.
-- Loading: the textarea and Ask are disabled, the button shows the spinner, and the result card
-  holds "Searching the visits…" over skeleton lines and two plaque-shaped skeletons.
+- Loading: the textarea goes read-only (`aria-disabled`, Muted Paper fill, progress cursor) rather
+  than disabled, so keyboard focus stays in it; Ask is disabled and shows the spinner. The result
+  card holds "Searching the visits…" over skeleton lines and two plaque-shaped skeletons. A
+  suggestion or Retry moves focus to the textarea before its own element unmounts. An always-mounted
+  polite live region announces "Searching the visits…", "Answer ready, N sources" or "Not found in
+  the record"; errors announce through their `role="alert"` card.
 - Answer: the answer in `text-reading`, then "Sources" (`text-xs` semibold Muted Ink, not caps) and
-  the citation plaques `V5 · L13–15`. Plaques are 24px tall buttons, so they meet the 24px target
+  the citation plaques `V5 · L13–15` (accessible name "V5 · L13–15 (Visit 5, 2026-03-18)"). Plaques are 24px tall buttons, so they meet the 24px target
   minimum; the tooltip shows the visit and its date. The plaque whose lines are lit is filled with
   Wayfinding Yellow and `aria-pressed`. The first source is lit as soon as the answer arrives.
 - Not found: the same card, a hollow ring marker in Muted Ink, "Not found in the record" in
