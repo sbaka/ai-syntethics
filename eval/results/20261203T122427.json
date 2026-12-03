@@ -1,0 +1,485 @@
+{
+  "run_at": "2026-12-03T12:24:27Z",
+  "models": {
+    "generate": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "embed": "@cf/baai/bge-m3",
+    "rerank": "@cf/baai/bge-reranker-base"
+  },
+  "threshold": 0.0014,
+  "total": 20,
+  "overall": 0.85,
+  "answer_accuracy": 0.8125,
+  "citation_accuracy": 0.875,
+  "not_found_accuracy": 1.0,
+  "items": [
+    {
+      "id": "q01",
+      "question": "When did we last change her diabetes medication, and what was the change?",
+      "expected_found": true,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": false,
+      "citation_ok": false,
+      "correct": false,
+      "error": null
+    },
+    {
+      "id": "q02",
+      "question": "What was her most recent A1c?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Her most recent A1c was 6.8%, as of 2026-08-05.",
+      "citations": [
+        {
+          "visit_id": "visit-06",
+          "visit_date": "2026-08-05",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": [
+            {
+              "line": 7,
+              "speaker": "Clinician",
+              "text": "Great. Let's go through your numbers, then. Your A1c came back at 6.8%."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q03",
+      "question": "Why was lisinopril stopped?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Lisinopril was stopped due to a dry, tickly cough, a known side effect of the medication, which appeared after a dose increase in September 2025.",
+      "citations": [
+        {
+          "visit_id": "visit-05",
+          "visit_date": "2026-03-18",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": [
+            {
+              "line": 13,
+              "speaker": "Clinician",
+              "text": "I think this is most likely from your lisinopril. A dry, tickly cough is a known side effect of that kind of blood pressure medicine. It can start months into treatment, and it's more likely after a dose increase like the one we made in September."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q04",
+      "question": "What is she allergic to?",
+      "expected_found": true,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": false,
+      "citation_ok": false,
+      "correct": false,
+      "error": null
+    },
+    {
+      "id": "q05",
+      "question": "Has her Glucophage dose changed?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The patient was switched from regular metformin (Glucophage) to metformin ER 500 mg twice a day on 2025-06-10, with no change in dose amount, but to a slow-release version.",
+      "citations": [
+        {
+          "visit_id": "visit-02",
+          "visit_date": "2025-06-10",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": [
+            {
+              "line": 17,
+              "speaker": "Clinician",
+              "text": "Same medicine, same effect on your sugar. I'd like to switch you to metformin ER 500 mg twice a day, with breakfast and dinner. So the same dose you're on now, just the slow-release version."
+            }
+          ]
+        }
+      ],
+      "answer_ok": false,
+      "citation_ok": true,
+      "correct": false,
+      "error": null
+    },
+    {
+      "id": "q06",
+      "question": "Was she referred anywhere for her feet?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Yes, she was referred to podiatry for the numbness in her feet on 2025-09-12.",
+      "citations": [
+        {
+          "visit_id": "visit-03",
+          "visit_date": "2025-09-12",
+          "line_start": 33,
+          "line_end": 33,
+          "quote": [
+            {
+              "line": 33,
+              "speaker": "Clinician",
+              "text": "Most likely it's early nerve damage from diabetes. It's called neuropathy. Bringing your sugar down helps protect the nerves. I'd also like you to see podiatry, the foot specialists, for a full foot exam and advice on shoes and nail care. I'm referring you today for the numbness."
+            }
+          ]
+        },
+        {
+          "visit_id": "visit-03",
+          "visit_date": "2025-09-12",
+          "line_start": 41,
+          "line_end": 41,
+          "quote": [
+            {
+              "line": 41,
+              "speaker": "Clinician",
+              "text": "It is. Let me sum it up. Metformin ER goes up to 1000 mg twice a day. Lisinopril goes up to 20 mg once a day. A referral to podiatry for the numbness in your feet, and daily foot checks starting tonight."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q07",
+      "question": "What was the strep test result?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The rapid strep test result was negative, reported on 2025-12-02.",
+      "citations": [
+        {
+          "visit_id": "visit-04",
+          "visit_date": "2025-12-02",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": [
+            {
+              "line": 19,
+              "speaker": "Clinician",
+              "text": "Okay, Maren, your rapid strep test is negative."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q08",
+      "question": "Why were no antibiotics given for her sore throat?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The patient's rapid strep test was negative, indicating a viral sore throat, and antibiotics are not effective against viruses.",
+      "citations": [
+        {
+          "visit_id": "visit-04",
+          "visit_date": "2025-12-02",
+          "line_start": 19,
+          "line_end": 21,
+          "quote": [
+            {
+              "line": 19,
+              "speaker": "Clinician",
+              "text": "Okay, Maren, your rapid strep test is negative."
+            },
+            {
+              "line": 20,
+              "speaker": "Patient",
+              "text": "So no antibiotics?"
+            },
+            {
+              "line": 21,
+              "speaker": "Clinician",
+              "text": "Right, no antibiotics. A negative strep test, a stuffy nose, half your office sick: this looks like a viral sore throat. Antibiotics don't do anything against a virus, and with your history I'd want a clear reason before prescribing one."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q09",
+      "question": "What was her blood pressure at her first visit?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Her blood pressure was 148/92 at her first visit on 2025-03-04.",
+      "citations": [
+        {
+          "visit_id": "visit-01",
+          "visit_date": "2025-03-04",
+          "line_start": 21,
+          "line_end": 21,
+          "quote": [
+            {
+              "line": 21,
+              "speaker": "Clinician",
+              "text": "She did mention it. Your blood pressure was 148/92 today. I rechecked it myself a few minutes ago and it was about the same. That's high, and with diabetes we want it lower than we would for most people."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q10",
+      "question": "What was her most recent blood pressure reading?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Her most recent blood pressure reading was 128/80, on 2026-08-05.",
+      "citations": [
+        {
+          "visit_id": "visit-06",
+          "visit_date": "2026-08-05",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": [
+            {
+              "line": 11,
+              "speaker": "Clinician",
+              "text": "You should be. And your blood pressure today is 128/80. That's right where we want it."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q11",
+      "question": "Which blood pressure medication is she taking now?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Losartan",
+      "citations": [
+        {
+          "visit_id": "visit-06",
+          "visit_date": "2026-08-05",
+          "line_start": 21,
+          "line_end": 21,
+          "quote": [
+            {
+              "line": 21,
+              "speaker": "Clinician",
+              "text": "For your medications, I don't want to change anything. Continue the metformin ER, the losartan and the atorvastatin, exactly as you're taking them now."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q12",
+      "question": "What dose of losartan was she started on?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The patient was started on losartan 50 mg once a day.",
+      "citations": [
+        {
+          "visit_id": "visit-05",
+          "visit_date": "2026-03-18",
+          "line_start": 15,
+          "line_end": 15,
+          "quote": [
+            {
+              "line": 15,
+              "speaker": "Clinician",
+              "text": "It can show up at any point. The good news is there's a closely related medicine that doesn't cause the cough: losartan. I'd like to stop the lisinopril and switch you to losartan 50 mg once a day."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q13",
+      "question": "Which statin was she started on?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Atorvastatin 20 mg once a day",
+      "citations": [
+        {
+          "visit_id": "visit-05",
+          "visit_date": "2026-03-18",
+          "line_start": 27,
+          "line_end": 27,
+          "quote": [
+            {
+              "line": 27,
+              "speaker": "Clinician",
+              "text": "For someone with diabetes, yes. With diabetes we recommend a cholesterol medicine called a statin for most people your age anyway, and at 142 it's clearly time. I'd like to start atorvastatin 20 mg once a day."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q14",
+      "question": "Why was she started on a statin?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The patient was started on a statin because her LDL, or bad cholesterol, was 142, which is high for someone with diabetes.",
+      "citations": [
+        {
+          "visit_id": "visit-05",
+          "visit_date": "2026-03-18",
+          "line_start": 25,
+          "line_end": 27,
+          "quote": [
+            {
+              "line": 25,
+              "speaker": "Clinician",
+              "text": "It shows. Your cholesterol panel was in this blood work too. Your LDL, the bad cholesterol, is 142."
+            },
+            {
+              "line": 26,
+              "speaker": "Patient",
+              "text": "Is that high?"
+            },
+            {
+              "line": 27,
+              "speaker": "Clinician",
+              "text": "For someone with diabetes, yes. With diabetes we recommend a cholesterol medicine called a statin for most people your age anyway, and at 142 it's clearly time. I'd like to start atorvastatin 20 mg once a day."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q15",
+      "question": "What dose of metformin was she started on?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "Metformin 500 mg twice a day with meals",
+      "citations": [
+        {
+          "visit_id": "visit-01",
+          "visit_date": "2025-03-04",
+          "line_start": 49,
+          "line_end": 49,
+          "quote": [
+            {
+              "line": 49,
+              "speaker": "Clinician",
+              "text": "Very fitting. So, to recap: you have type 2 diabetes with an A1c of 8.4%, and high blood pressure. We're starting metformin 500 mg twice a day with meals, and lisinopril 10 mg once a day."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q16",
+      "question": "What is the plan for her eyes?",
+      "expected_found": true,
+      "got_found": true,
+      "answer": "The plan for her eyes is to get a retinal exam at the eye clinic.",
+      "citations": [
+        {
+          "visit_id": "visit-06",
+          "visit_date": "2026-08-05",
+          "line_start": 37,
+          "line_end": 37,
+          "quote": [
+            {
+              "line": 37,
+              "speaker": "Clinician",
+              "text": "So the plan: continue all your current medicines, see podiatry once a year, get the retinal exam at the eye clinic, and I'll see you in six months with an A1c before that visit."
+            }
+          ]
+        }
+      ],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q17",
+      "question": "Is she up to date on her vaccines?",
+      "expected_found": false,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q18",
+      "question": "Does she smoke?",
+      "expected_found": false,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q19",
+      "question": "Is there any family history of cancer?",
+      "expected_found": false,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": "q20",
+      "question": "What insulin dose is she on?",
+      "expected_found": false,
+      "got_found": false,
+      "answer": null,
+      "citations": [],
+      "answer_ok": true,
+      "citation_ok": true,
+      "correct": true,
+      "error": null
+    }
+  ]
+}

@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     # Minimum top rerank score (raw logit) before the model is asked to answer; below it the
     # answer is "not found". Set by `uv run python -m app.eval --calibrate`, which rewrites
     # the value on the next line.
-    not_found_threshold: float = 0.0
+    not_found_threshold: float = 0.0014
 
     data_dir: Path = REPO_ROOT / "data"
     eval_dir: Path = REPO_ROOT / "eval"
