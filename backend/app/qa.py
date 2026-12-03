@@ -93,10 +93,16 @@ def _parse_reply(raw: str) -> dict[str, Any] | None:
 
 
 def validate_citations(raw: list[Any], retrieved: list[ScoredChunk]) -> list[Citation]:
-    """Keep citations that fall inside a retrieved chunk of the same visit; fill quotes.
+    """Keep citations whose every line was shown to the model for that visit; fill quotes.
 
-    A reversed range is swapped first. Malformed items and duplicates are dropped.
+    The shown lines are the union of the retrieved chunks' ranges per visit, so a range
+    may straddle adjacent chunks but not a gap between them. A reversed range is swapped
+    first. Malformed items and duplicates are dropped.
     """
+    shown: dict[str, set[int]] = {}
+    for sc in retrieved:
+        lines = range(sc.chunk.line_start, sc.chunk.line_end + 1)
+        shown.setdefault(sc.chunk.visit_id, set()).update(lines)
     kept: list[Citation] = []
     seen: set[tuple[str, int, int]] = set()
     for item in raw:
@@ -107,12 +113,7 @@ def validate_citations(raw: list[Any], retrieved: list[ScoredChunk]) -> list[Cit
             continue
         if start > end:
             start, end = end, start
-        inside = any(
-            sc.chunk.visit_id == visit_id
-            and sc.chunk.line_start <= start
-            and end <= sc.chunk.line_end
-            for sc in retrieved
-        )
+        inside = all(line in shown.get(visit_id, set()) for line in range(start, end + 1))
         if not inside or (visit_id, start, end) in seen:
             continue
         seen.add((visit_id, start, end))
