@@ -55,6 +55,13 @@ function detailMessage(body: unknown, fallback: string): string {
   return fallback
 }
 
+const GATEWAY_STATUSES = new Set([502, 503, 504])
+
+/** Status 0 marks "server unreachable". */
+function unreachable(): ApiError {
+  return new ApiError(0, "Cannot reach the server. Is the backend running?")
+}
+
 async function toApiError(response: Response): Promise<ApiError> {
   const fallback = response.statusText || `Request failed with status ${response.status}`
   let body: unknown = null
@@ -63,6 +70,8 @@ async function toApiError(response: Response): Promise<ApiError> {
   } catch {
     // Not JSON (e.g. the proxy's own error page). Use the status text.
   }
+  // A gateway error without a JSON body comes from the dev proxy, not FastAPI: the backend is down.
+  if (body === null && GATEWAY_STATUSES.has(response.status)) return unreachable()
   return new ApiError(response.status, detailMessage(body, fallback))
 }
 
@@ -75,7 +84,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     })
   } catch {
     // fetch only rejects on network failure; status 0 marks "server unreachable".
-    throw new ApiError(0, "Cannot reach the server. Is the backend running?")
+    throw unreachable()
   }
   if (!response.ok) throw await toApiError(response)
   return (await response.json()) as T
@@ -177,7 +186,7 @@ export function runEval(
         signal: controller.signal,
       })
     } catch {
-      fail(new ApiError(0, "Cannot reach the server. Is the backend running?"))
+      fail(unreachable())
       return
     }
     if (!response.ok) {
