@@ -6,11 +6,11 @@ record, never from the model.
 """
 
 import datetime as dt
-import json
 import logging
 from typing import Any
 
-from app.ai.cloudflare import CloudflareAI, ModelResponseError
+from app.ai.cloudflare import CloudflareAI
+from app.ai.structured import generate_json
 from app.models import AskResponse, Citation, ScoredChunk, Turn
 from app.record import get_visit
 from app.retrieval.index import HybridIndex
@@ -35,8 +35,6 @@ using the visit_id and L numbers shown. Cite only lines you were given.
 Reply with JSON only, matching this shape:
 {"found": true, "answer": "...", "citations": [{"visit_id": "visit-01", "line_start": 3, \
 "line_end": 4}]}"""
-
-RETRY_PROMPT = "Return only valid JSON matching the schema"
 
 ANSWER_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -77,12 +75,8 @@ def format_context(retrieved: list[ScoredChunk]) -> str:
     return "\n".join(r[3] for r in rows)
 
 
-def _parse_reply(raw: str) -> dict[str, Any] | None:
-    """The reply as a dict with a bool ``found`` and a list ``citations``, else None."""
-    try:
-        data = json.loads(raw)
-    except (TypeError, ValueError):
-        return None
+def _parse_reply(data: Any) -> dict[str, Any] | None:
+    """The decoded reply as a dict with a bool ``found`` and a list ``citations``, else None."""
     if not isinstance(data, dict) or not isinstance(data.get("found"), bool):
         return None
     citations = data.get("citations", [])
@@ -131,24 +125,6 @@ def validate_citations(raw: list[Any], retrieved: list[ScoredChunk]) -> list[Cit
     return kept
 
 
-async def _generate_json(ai: CloudflareAI, messages: list[dict[str, str]]) -> dict[str, Any]:
-    """Call the model; on unparseable output retry once, then raise ModelResponseError."""
-    raw = await ai.generate(messages, json_schema=ANSWER_SCHEMA)
-    parsed = _parse_reply(raw)
-    if parsed is not None:
-        return parsed
-    logger.warning("qa: invalid JSON from model, retrying once")
-    retry = [
-        *messages,
-        {"role": "assistant", "content": raw},
-        {"role": "user", "content": RETRY_PROMPT},
-    ]
-    parsed = _parse_reply(await ai.generate(retry, json_schema=ANSWER_SCHEMA))
-    if parsed is None:
-        raise ModelResponseError("qa: model returned invalid JSON twice")
-    return parsed
-
-
 async def answer(
     question: str, index: HybridIndex, ai: CloudflareAI, threshold: float
 ) -> AskResponse:
@@ -165,7 +141,7 @@ async def answer(
             "content": f"Record lines:\n{format_context(retrieved)}\n\nQuestion: {question}",
         },
     ]
-    reply = await _generate_json(ai, messages)
+    reply = await generate_json(ai, messages, ANSWER_SCHEMA, _parse_reply, label="qa")
 
     citations = validate_citations(reply["citations"], retrieved) if reply["found"] else []
     text = reply["answer"].strip()
