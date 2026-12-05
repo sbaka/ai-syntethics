@@ -15,17 +15,17 @@ A local assistant that answers questions about a patient's past visits and draft
 
 | Draft note | Evaluation |
 | --- | --- |
-| ![Draft note view with a plan statement hovered and its source lines highlighted](docs/screenshots/draft-note.png) | ![Evaluation view with the headline score and metric tiles](docs/screenshots/evaluation.png) |
+| ![Draft note view with a plan statement hovered and its source lines highlighted](docs/screenshots/draft-note.png) | ![Evaluation view showing 17 of 20 questions correct and the three accuracy metrics](docs/screenshots/evaluation.png) |
 
 ## Evaluation
 
-The 20 questions in [`eval/questions.json`](eval/questions.json) cover 16 questions the record can answer and 4 it cannot. An item counts as correct only when both the answer and the citation are right. Scoring is deterministic string matching, with no model acting as judge.
+The results below are from the 5 December 2026 run. The 20 questions in [`eval/questions.json`](eval/questions.json) cover 16 questions the record can answer and 4 it cannot. An item counts as correct only when both the answer and the citation are right. Scoring is deterministic string matching, with no model acting as judge.
 
 | Metric | Score | Detail |
 | --- | --- | --- |
 | **Overall** | **0.85** | 17 of 20 items correct |
 | Answer accuracy | 0.8125 | 13 of 16 in-record questions answered correctly |
-| Citation accuracy | 0.8125 | 13 of 16 in-record questions cite a line from the right visit |
+| Citation accuracy | 0.875 | 14 of 16 in-record questions cite a line from the right visit |
 | Not-found accuracy | 1.00 | 4 of 4 unanswerable questions declined |
 
 | Setting | Value |
@@ -98,10 +98,10 @@ Runs are not bit-for-bit identical, so a rerun can differ slightly from the tabl
 - **The threshold was calibrated on the same 20 questions it is scored on.** The not-found score of 1.00 is therefore optimistic; on new questions it would likely be lower.
 - **Synthetic records.** The fixed evaluation uses one patient's six visits. The additional demo records cover three more histories with shorter transcripts.
 - **Run-to-run variance.** The overall score has been identical across runs, but citation accuracy has varied between 0.8125 and 0.875 because the citation for one item changes from run to run.
-- **Three known misses** in the committed results:
-  - `q01`, the last diabetes medication change: the model abstained although the record answers it.
-  - `q04`, the allergy question: the top reranker score fell below the threshold, so the gate declined a question the record can answer.
-  - `q05`, the Glucophage question: the answer missed the increase to 1000 mg.
+- **Three misses** in the latest run:
+  - `q01`, the last diabetes medication change: the assistant returned “Not found in the record.”
+  - `q04`, the allergy question: the assistant also returned “Not found in the record.”
+  - `q05`, the Glucophage question: the answer reported a formulation switch and missed the increase to 1000 mg.
 - **Not a clinical tool.** Notes are drafts for a clinician to review. The model can be wrong, and the citations show where to check, not that a statement is correct.
 
 Not covered: access controls, audit logs, HIPAA compliance, review by a real physician.

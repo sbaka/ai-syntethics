@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T12:56:09Z",
+  "run_at": "2026-12-05T05:53:17Z",
   "models": {
     "generate": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "embed": "@cf/baai/bge-m3",
@@ -9,7 +9,7 @@
   "total": 20,
   "overall": 0.85,
   "answer_accuracy": 0.8125,
-  "citation_accuracy": 0.8125,
+  "citation_accuracy": 0.875,
   "not_found_accuracy": 1.0,
   "items": [
     {
@@ -55,7 +55,7 @@
       "question": "Why was lisinopril stopped?",
       "expected_found": true,
       "got_found": true,
-      "answer": "Lisinopril was stopped due to a dry, tickly cough, a known side effect of the medication, which appeared after a dose increase made in September 2025.",
+      "answer": "Lisinopril was stopped due to a dry, tickly cough, a known side effect of the medication, which appeared after a dose increase made in September 2025, during the visit on 2025-09-12, and was still present on 2026-03-18.",
       "citations": [
         {
           "visit_id": "visit-05",
@@ -67,6 +67,32 @@
               "line": 13,
               "speaker": "Clinician",
               "text": "I think this is most likely from your lisinopril. A dry, tickly cough is a known side effect of that kind of blood pressure medicine. It can start months into treatment, and it's more likely after a dose increase like the one we made in September."
+            }
+          ]
+        },
+        {
+          "visit_id": "visit-03",
+          "visit_date": "2025-09-12",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": [
+            {
+              "line": 17,
+              "speaker": "Clinician",
+              "text": "It came down at first, but it's leveled off above our goal. I'd like to increase the lisinopril to 20 mg once a day."
+            }
+          ]
+        },
+        {
+          "visit_id": "visit-05",
+          "visit_date": "2026-03-18",
+          "line_start": 15,
+          "line_end": 15,
+          "quote": [
+            {
+              "line": 15,
+              "speaker": "Clinician",
+              "text": "It can show up at any point. The good news is there's a closely related medicine that doesn't cause the cough: losartan. I'd like to stop the lisinopril and switch you to losartan 50 mg once a day."
             }
           ]
         }
@@ -92,11 +118,25 @@
       "id": "q05",
       "question": "Has her Glucophage dose changed?",
       "expected_found": true,
-      "got_found": false,
-      "answer": null,
-      "citations": [],
+      "got_found": true,
+      "answer": "The patient was switched from regular metformin (Glucophage) to metformin ER 500 mg twice a day on 2025-06-10, with no change in dose amount, only in formulation.",
+      "citations": [
+        {
+          "visit_id": "visit-02",
+          "visit_date": "2025-06-10",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": [
+            {
+              "line": 17,
+              "speaker": "Clinician",
+              "text": "Same medicine, same effect on your sugar. I'd like to switch you to metformin ER 500 mg twice a day, with breakfast and dinner. So the same dose you're on now, just the slow-release version."
+            }
+          ]
+        }
+      ],
       "answer_ok": false,
-      "citation_ok": false,
+      "citation_ok": true,
       "correct": false,
       "error": null
     },
@@ -232,7 +272,7 @@
       "question": "What was her most recent blood pressure reading?",
       "expected_found": true,
       "got_found": true,
-      "answer": "Her most recent blood pressure reading was 128/80, on 2026-08-05.",
+      "answer": "Her most recent blood pressure reading was 128/80 on 2026-08-05.",
       "citations": [
         {
           "visit_id": "visit-06",
@@ -310,7 +350,7 @@
       "question": "Which statin was she started on?",
       "expected_found": true,
       "got_found": true,
-      "answer": "Atorvastatin 20 mg once a day",
+      "answer": "The patient was started on atorvastatin 20 mg once a day.",
       "citations": [
         {
           "visit_id": "visit-05",
@@ -372,7 +412,7 @@
       "question": "What dose of metformin was she started on?",
       "expected_found": true,
       "got_found": true,
-      "answer": "The patient was started on metformin 500 mg twice a day with meals.",
+      "answer": "500 mg twice a day with meals",
       "citations": [
         {
           "visit_id": "visit-01",
