@@ -1,114 +1,123 @@
-/**
- * Ask store: the question being typed, the last question asked and its result.
- *
- * It lives above the workspace layout, so the Ask view keeps its question and answer when its tab
- * is hidden or when the layout switches between wide and narrow (which remounts the panels). The
- * request also runs here, so it finishes even if the view unmounts while it is in flight.
- */
 import {
   createContext,
   createElement,
   useCallback,
   useContext,
-  useMemo,
   useState,
   type ReactNode,
 } from "react"
 
-import { ApiError, ask as askApi, type AskResponse, type Citation } from "@/lib/api"
+import {
+  ApiError,
+  ask as askApi,
+  clientAssistant,
+  type AskResponse,
+  type Citation,
+  type Visit,
+} from "@/lib/api"
 import { useSelection } from "@/state/selection"
 
-export type AskResult =
-  | { status: "idle" }
-  | { status: "loading"; question: string }
-  | { status: "success"; question: string; response: AskResponse }
-  | { status: "error"; question: string; error: ApiError }
-
-export interface AskStore {
-  /** The text in the question box. */
-  draft: string
-  setDraft(text: string): void
-  result: AskResult
-  /**
-   * Ask a question. Returns false, and does nothing, while a request is in flight or when the
-   * question is blank.
-   */
-  ask(question: string): boolean
-  /** Ask the last question again. */
-  retry(): void
+interface QuestionTurn {
+  id: number
+  question: string
+  previousQuestion?: string
 }
 
-/** All line numbers a citation covers, in order. */
+export type AskTurn = QuestionTurn & (
+  | { status: "loading" }
+  | { status: "success"; response: AskResponse }
+  | { status: "error"; error: ApiError }
+)
+
+interface AskStore {
+  draft: string
+  setDraft(text: string): void
+  turns: AskTurn[]
+  busy: boolean
+  ask(question: string): boolean
+  retry(id: number): void
+}
+
 export function citationLines(citation: Citation): number[] {
   const start = Math.min(citation.line_start, citation.line_end)
   const end = Math.max(citation.line_start, citation.line_end)
-  return Array.from({ length: end - start + 1 }, (_, i) => start + i)
-}
-
-/**
- * One request at a time. Not React state: a second Enter in the same tick must see the first
- * request at once, before any re-render.
- */
-function createGate() {
-  let busy = false
-  return {
-    enter(): boolean {
-      if (busy) return false
-      busy = true
-      return true
-    },
-    leave(): void {
-      busy = false
-    },
-  }
+  return Array.from({ length: end - start + 1 }, (_, index) => start + index)
 }
 
 const AskContext = createContext<AskStore | null>(null)
 
-export function AskProvider({ children }: { children: ReactNode }) {
-  const { highlightLines, clearHighlight } = useSelection()
-  const [draft, setDraft] = useState("")
-  const [result, setResult] = useState<AskResult>({ status: "idle" })
-  const [gate] = useState(createGate)
-
-  const ask = useCallback(
-    (raw: string) => {
-      const question = raw.trim()
-      if (!question || !gate.enter()) return false
-      setResult({ status: "loading", question })
-      // The previous answer's sources don't apply to the new question.
-      clearHighlight()
-      askApi(question)
-        .then((response) => {
-          setResult({ status: "success", question, response })
-          // Light the first source straight away; the chips light the others.
-          const first = response.found ? response.citations[0] : undefined
-          if (first) highlightLines(first.visit_id, citationLines(first))
-        })
-        .catch((error: unknown) => {
-          // Anything that isn't an ApiError is a response the app couldn't read.
-          const apiError =
-            error instanceof ApiError ? error : new ApiError(500, "The server sent a response the app couldn't read.")
-          setResult({ status: "error", question, error: apiError })
-        })
-        .finally(() => {
-          gate.leave()
-        })
+function createRequestGate() {
+  let busy = false
+  let nextId = 0
+  return {
+    enter() {
+      if (busy) return false
+      busy = true
       return true
     },
-    [highlightLines, clearHighlight, gate],
-  )
+    leave() { busy = false },
+    nextId() { return ++nextId },
+  }
+}
 
-  const lastQuestion = result.status === "idle" ? null : result.question
-  const retry = useCallback(() => {
-    if (lastQuestion) ask(lastQuestion)
-  }, [ask, lastQuestion])
+export function AskProvider({
+  children,
+  includeSample,
+  demoVisits,
+}: {
+  children: ReactNode
+  includeSample: boolean
+  demoVisits: Visit[]
+}) {
+  const { clearHighlight } = useSelection()
+  const [draft, setDraft] = useState("")
+  const [turns, setTurns] = useState<AskTurn[]>([])
+  const [gate] = useState(createRequestGate)
 
-  const store = useMemo<AskStore>(
-    () => ({ draft, setDraft, result, ask, retry }),
-    [draft, result, ask, retry],
-  )
-  return createElement(AskContext.Provider, { value: store }, children)
+  const send = useCallback((turn: QuestionTurn, retry: boolean) => {
+    if (!gate.enter()) return false
+    const loading: AskTurn = { ...turn, status: "loading" }
+    setTurns((current) => retry ? current.map((item) => item.id === turn.id ? loading : item) : [...current, loading])
+    clearHighlight()
+
+    const pending = includeSample && demoVisits.length === 0
+      ? askApi(turn.question, turn.previousQuestion)
+      : clientAssistant({
+          include_sample: includeSample,
+          demo_visits: demoVisits,
+          question: turn.question,
+          previous_question: turn.previousQuestion,
+        })
+
+    const settle = (result: AskTurn) => {
+      setTurns((current) => current.map((item) => item.id === turn.id ? result : item))
+      gate.leave()
+    }
+    void pending.then(
+      (response) => settle({ ...turn, status: "success", response }),
+      (error: unknown) => settle({
+        ...turn,
+        status: "error",
+        error: error instanceof ApiError ? error : new ApiError(500, "Couldn't read the answer from the server."),
+      }),
+    )
+    return true
+  }, [clearHighlight, demoVisits, gate, includeSample])
+
+  function ask(raw: string) {
+    const question = raw.trim()
+    if (!question) return false
+    const previous = turns.findLast((turn) => turn.status === "success")
+    return send({ id: gate.nextId(), question, previousQuestion: previous?.question }, false)
+  }
+
+  function retry(id: number) {
+    const turn = turns.find((item) => item.id === id)
+    if (turn?.status === "error") send(turn, true)
+  }
+
+  const busy = turns.some((turn) => turn.status === "loading")
+  return createElement(AskContext.Provider, { value: { draft, setDraft, turns, busy, ask, retry } }, children)
 }
 
 export function useAsk(): AskStore {

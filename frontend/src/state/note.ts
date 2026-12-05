@@ -19,7 +19,7 @@ import {
   type ReactNode,
 } from "react"
 
-import { ApiError, draftNote, type NoteRequest, type NoteResponse } from "@/lib/api"
+import { ApiError, draftNote, type NoteRequest, type NoteResponse, type Visit } from "@/lib/api"
 import { noteToMarkdown } from "@/lib/note-markdown"
 import { PASTED_TRANSCRIPT_ID, useSelection } from "@/state/selection"
 
@@ -88,7 +88,7 @@ function createGate() {
 
 const NoteContext = createContext<NoteStore | null>(null)
 
-export function NoteProvider({ children }: { children: ReactNode }) {
+export function NoteProvider({ children, demoVisits }: { children: ReactNode; demoVisits: Visit[] }) {
   const { clearHighlight, setVisit, showTranscript } = useSelection()
   const [source, setSource] = useState<NoteSource>("visit")
   const [visitId, setVisitId] = useState<string | null>(null)
@@ -105,8 +105,13 @@ export function NoteProvider({ children }: { children: ReactNode }) {
       if (empty || !gate.enter()) return false
       const origin: NoteOrigin = { request: req, label }
       setRequest({ status: "loading", origin })
-      draftNote(req)
-        .then((response) => {
+      const demoVisit = demoVisits.find((visit) => visit.id === req.visit_id)
+      const body = demoVisit
+        ? { transcript: demoVisit.turns.map((turn) => `${turn.speaker}: ${turn.text}`).join("\n") }
+        : req
+      draftNote(body)
+        .then((result) => {
+          const response = demoVisit ? { ...result, visit_id: demoVisit.id } : result
           // Only now does the new draft replace the old one, its edits and its highlight.
           setDraft({ origin, response, markdown: noteToMarkdown(response.note, label) })
           setEditedMarkdown(null)
@@ -127,7 +132,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
         })
       return true
     },
-    [clearHighlight, setVisit, showTranscript, gate],
+    [clearHighlight, setVisit, showTranscript, demoVisits, gate],
   )
 
   const lastOrigin = request.status !== "idle" ? request.origin : (draft?.origin ?? null)

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { ArrowDownToLineIcon, FileTextIcon, XIcon } from "lucide-react"
 
-import type { Turn } from "@/lib/api"
-import { formatLines, loadVisit, visitCache, visitLabel, visitShortLabel } from "@/lib/record"
+import type { Turn, Visit } from "@/lib/api"
+import { formatDate, formatLines, loadVisit, visitCache, visitLabel, visitShortLabel } from "@/lib/record"
 import { useRequest } from "@/lib/use-request"
 import { PASTED_TRANSCRIPT_ID, useSelection } from "@/state/selection"
 import { Badge } from "@/components/ui/badge"
@@ -16,14 +16,18 @@ import { LoadError } from "@/components/workspace/LoadError"
  * (`setVisit` / `highlightLines`) or a transcript that isn't in the record (`showTranscript`).
  */
 export function TranscriptPane({
-  emptyMessage = "Choose a visit to read its transcript.",
+  emptyMessage = "Choose a session to read its transcript.",
+  demoVisits,
 }: {
   /** Shown when nothing is selected. */
   emptyMessage?: string
+  demoVisits: Visit[]
 }) {
   const { visitId, highlight, highlightKey, pasted, pastedKey, highlightLines, clearHighlight } = useSelection()
   const isPasted = visitId === PASTED_TRANSCRIPT_ID
-  const visit = useRequest(isPasted ? null : visitId, loadVisit, visitCache)
+  const demo = demoVisits.find((visit) => visit.id === visitId)
+  const storedVisit = useRequest(isPasted || demo ? null : visitId, loadVisit, visitCache)
+  const visit = demo ? { status: "success" as const, data: demo } : storedVisit
   const lines = highlight && highlight.visitId === visitId ? highlight.lines : null
 
   const highlightControls =
@@ -78,7 +82,7 @@ export function TranscriptPane({
   if (visit.status === "error") {
     return (
       <PaneFrame title={visitLabel(visitId)}>
-        <LoadError error={visit.error} onRetry={visit.retry} className="px-6 py-8" />
+        <LoadError error={visit.error} onRetry={storedVisit.retry} className="px-6 py-8" />
       </PaneFrame>
     )
   }
@@ -98,7 +102,7 @@ export function TranscriptPane({
       meta={
         <>
           <time dateTime={v.date} className="font-mono tabular-nums">
-            {v.date}
+            {formatDate(v.date)}
           </time>{" "}
           · {v.clinician}
         </>
@@ -126,12 +130,12 @@ function PaneFrame({
 }) {
   return (
     <section aria-label="Transcript" className="flex h-full min-h-0 flex-col bg-card">
-      <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b px-5">
+      <header className="flex min-h-16 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b bg-background/60 px-4 py-2.5">
         <div className="flex min-w-0 flex-col">
           <h2 className="truncate text-sm font-semibold">{title}</h2>
           {meta && <div className="truncate text-xs text-muted-foreground">{meta}</div>}
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           {controls}
           {synthetic && <Badge variant="synthetic">Synthetic data</Badge>}
         </div>

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 /** The card every Ask result sits in: Card White, hairline border, no shadow. */
 function ResultCard({ className, children, ...props }: ComponentProps<"section">) {
   return (
-    <section className={cn("flex flex-col gap-5 rounded-lg border bg-card px-6 py-5", className)} {...props}>
+    <section className={cn("flex flex-col gap-3 rounded-2xl rounded-tl-md border bg-card px-4 py-3.5", className)} {...props}>
       {children}
     </section>
   )
@@ -41,8 +41,7 @@ export function AnswerCard({ response }: { response: AskResponse }) {
         </div>
       )}
 
-      <Separator />
-      <RetrievalPanel retrieved={response.retrieved} />
+      {response.retrieved.length > 0 && <><Separator /><RetrievalPanel retrieved={response.retrieved} /></>}
     </ResultCard>
   )
 }
@@ -61,8 +60,7 @@ function NotFoundCard({ response }: { response: AskResponse }) {
         </div>
       </div>
 
-      <Separator />
-      <RetrievalPanel retrieved={response.retrieved} />
+      {response.retrieved.length > 0 && <><Separator /><RetrievalPanel retrieved={response.retrieved} /></>}
     </ResultCard>
   )
 }
@@ -91,7 +89,7 @@ export function AnswerLoading() {
  * A failed request. Status 0 means the backend isn't running, which is calm, not a fault; any other
  * status shows the server's own message.
  */
-export function AnswerError({ error, onRetry }: { error: ApiError; onRetry: () => void }) {
+export function AnswerError({ error, onRetry, disabled }: { error: ApiError; onRetry: () => void; disabled: boolean }) {
   const unreachable = error.status === 0
   let message: ReactNode = error.detail
   if (unreachable) {
@@ -117,7 +115,7 @@ export function AnswerError({ error, onRetry }: { error: ApiError; onRetry: () =
           <p className="text-sm text-muted-foreground">{message}</p>
         </div>
       </div>
-      <Button type="button" size="sm" variant="outline" onClick={onRetry} className="self-start">
+      <Button type="button" size="sm" variant="outline" onClick={onRetry} disabled={disabled} className="self-start">
         <RotateCwIcon data-icon="inline-start" aria-hidden />
         Retry
       </Button>

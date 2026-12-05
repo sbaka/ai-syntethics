@@ -92,7 +92,10 @@ export function EvalTable({ items, pending = 0 }: { items: EvalItemResult[]; pen
             variant="outline"
             aria-pressed={failuresOnly}
             onClick={() => setFailuresOnly((on) => !on)}
-            className={cn(failuresOnly && "border-primary bg-secondary text-secondary-foreground")}
+            className={cn(
+              failuresOnly &&
+                "border-primary bg-secondary text-secondary-foreground",
+            )}
           >
             {failuresOnly ? "Show all questions" : "Show failures only"}
           </Button>
@@ -101,12 +104,14 @@ export function EvalTable({ items, pending = 0 }: { items: EvalItemResult[]; pen
 
       <div className="overflow-hidden rounded-lg border bg-card">
         <Table className="table-fixed">
-          <caption className="sr-only">Evaluation results, one row per question</caption>
+          <caption className="sr-only">
+            Evaluation results, one row per question
+          </caption>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead className="w-[4.5rem] px-4">Result</TableHead>
+              <TableHead className="w-18 px-4">Result</TableHead>
               <TableHead className="w-[34%]">Question</TableHead>
-              <TableHead className="w-[5.5rem]">Expected</TableHead>
+              <TableHead className="w-22">Expected</TableHead>
               <TableHead className="pr-4">Got</TableHead>
             </TableRow>
           </TableHeader>
@@ -114,13 +119,18 @@ export function EvalTable({ items, pending = 0 }: { items: EvalItemResult[]; pen
             {shown.map((item) => (
               <TableRow
                 key={item.id}
-                className={cn("[&>td]:align-top", !item.correct && "bg-fail-wash hover:bg-fail-wash")}
+                className={cn(
+                  "[&>td]:align-top",
+                  !item.correct && "bg-fail-wash hover:bg-fail-wash",
+                )}
               >
                 <TableCell className="px-4 py-3 whitespace-normal">
                   <Result pass={item.correct} />
                 </TableCell>
                 <TableCell className="py-3 whitespace-normal">
-                  <span className="mr-2 font-mono text-xs text-muted-foreground">{item.id}</span>
+                  <span className="mr-2 font-mono text-xs text-muted-foreground">
+                    {item.id}
+                  </span>
                   {item.question}
                 </TableCell>
                 <TableCell className="py-3 whitespace-normal text-muted-foreground">
@@ -133,8 +143,12 @@ export function EvalTable({ items, pending = 0 }: { items: EvalItemResult[]; pen
             ))}
             {pending > 0 && !failuresOnly && (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={4} className="px-4 py-3 text-muted-foreground">
-                  <span className="font-mono tabular-nums">{pending}</span> more to run
+                <TableCell
+                  colSpan={4}
+                  className="px-4 py-3 text-muted-foreground"
+                >
+                  <span className="font-mono tabular-nums">{pending}</span> more
+                  to run
                 </TableCell>
               </TableRow>
             )}
@@ -142,5 +156,5 @@ export function EvalTable({ items, pending = 0 }: { items: EvalItemResult[]; pen
         </Table>
       </div>
     </section>
-  )
+  );
 }

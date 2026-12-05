@@ -18,6 +18,7 @@ export type ScoredChunk = Schemas["ScoredChunk"]
 export type Citation = Schemas["Citation"]
 export type AskRequest = Schemas["AskRequest"]
 export type AskResponse = Schemas["AskResponse"]
+export type ClientAssistantRequest = Schemas["ClientAssistantRequest"]
 export type NoteRequest = Schemas["NoteRequest"]
 export type NoteResponse = Schemas["NoteResponse"]
 export type NoteStatement = Schemas["NoteStatement"]
@@ -110,9 +111,13 @@ export function getVisit(id: string): Promise<Visit> {
   return request<Visit>(`/visits/${encodeURIComponent(id)}`)
 }
 
-export function ask(question: string): Promise<AskResponse> {
-  const body: AskRequest = { question }
+export function ask(question: string, previousQuestion?: string): Promise<AskResponse> {
+  const body: AskRequest = { question, previous_question: previousQuestion }
   return postJson<AskResponse>("/ask", body)
+}
+
+export function clientAssistant(body: ClientAssistantRequest): Promise<AskResponse> {
+  return postJson<AskResponse>("/client-assistant", body)
 }
 
 export function draftNote(req: NoteRequest): Promise<NoteResponse> {

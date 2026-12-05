@@ -16,7 +16,6 @@ import {
   CircleAlertIcon,
   CopyIcon,
   DownloadIcon,
-  FilePenLineIcon,
   Loader2Icon,
   PencilLineIcon,
   RotateCcwIcon,
@@ -27,6 +26,7 @@ import { toast } from "sonner"
 
 import type { NoteEditor as NoteEditorComponent } from "@/components/notes/NoteEditor"
 import { SoapSection } from "@/components/notes/SoapSection"
+import { GenerateDocumentIcon } from "@/components/ui/ai-icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -170,7 +170,7 @@ export function NoteView({ visits }: { visits: RequestState<VisitSummary[]> }) {
             {busy ? (
               <Loader2Icon data-icon="inline-start" aria-hidden className="animate-spin" />
             ) : (
-              <FilePenLineIcon data-icon="inline-start" aria-hidden />
+              <GenerateDocumentIcon data-icon="inline-start" />
             )}
             Generate draft
           </Button>

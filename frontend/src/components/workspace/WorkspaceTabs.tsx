@@ -1,16 +1,16 @@
 import type { ReactNode } from "react"
-import type { LucideIcon } from "lucide-react"
-import { FileTextIcon, ListChecksIcon, MessageSquareTextIcon } from "lucide-react"
+import { ListChecksIcon } from "lucide-react"
 
+import { AiMessageIcon, GenerateDocumentIcon } from "@/components/ui/ai-icons"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export type WorkspaceTab = "ask" | "note" | "eval"
 
-const TABS: { value: WorkspaceTab; label: string; icon: LucideIcon }[] = [
-  { value: "ask", label: "Ask", icon: MessageSquareTextIcon },
-  { value: "note", label: "Draft note", icon: FileTextIcon },
+const TABS = [
+  { value: "ask", label: "AI assistant", icon: AiMessageIcon },
+  { value: "note", label: "Draft note", icon: GenerateDocumentIcon },
   { value: "eval", label: "Evaluation", icon: ListChecksIcon },
-]
+] as const
 
 /** The centre pane: Ask | Draft note | Evaluation. Each view renders inside its tab panel. */
 export function WorkspaceTabs({
@@ -35,20 +35,20 @@ export function WorkspaceTabs({
       <TabsList
         variant="line"
         aria-label="Workspace"
-        className="w-full shrink-0 justify-start gap-5 rounded-none border-b px-6 group-data-horizontal/tabs:h-14"
+        className="panel-tabs w-full shrink-0 justify-start gap-2.5 border-b px-3 min-[380px]:gap-4 min-[380px]:px-4 sm:gap-6 sm:px-7"
       >
         {TABS.map(({ value: tab, label, icon: Icon }) => (
           <TabsTrigger
             key={tab}
             value={tab}
-            className="h-full flex-none rounded-none px-0.5 text-muted-foreground group-data-horizontal/tabs:after:bottom-[-1px] after:bg-primary hover:text-foreground data-active:font-semibold data-active:text-foreground"
+            className="workspace-tab"
           >
-            <Icon aria-hidden />
+            <Icon aria-hidden className="max-[359px]:hidden" />
             {label}
           </TabsTrigger>
         ))}
       </TabsList>
-      <TabsContent value="ask" className="min-h-0 overflow-y-auto">
+      <TabsContent value="ask" className="min-h-0 overflow-hidden">
         {ask}
       </TabsContent>
       <TabsContent value="note" className="min-h-0 overflow-y-auto">

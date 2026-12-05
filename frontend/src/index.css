@@ -5,8 +5,8 @@
 @import "@fontsource-variable/atkinson-hyperlegible-mono";
 
 /*
- * Design tokens: "hospital wayfinding for a record". See DESIGN.md for the rules.
- * Light theme only. Raw values live in :root; @theme inline maps them to Tailwind utilities
+ * Light workspace tokens. The yellow transcript highlight retains its source-linking role.
+ * Raw values live in :root; @theme inline maps them to Tailwind utilities
  * (bg-cite, text-draft-foreground, font-mono, text-reading, ease-out-quart, …).
  */
 
@@ -105,43 +105,51 @@
   --radius-3xl: calc(var(--radius) * 2);
   --radius-4xl: calc(var(--radius) * 2.67);
   --color-brand: var(--brand);
+  --color-summary: var(--summary);
+  --color-assistant: var(--assistant);
+  --color-assistant-foreground: var(--assistant-foreground);
+  --color-directory-table: var(--directory-table);
+  --color-activity: var(--activity);
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.625rem;
 
-  /* Ground and ink: cool paper, blue-black ink. */
-  --background: oklch(0.985 0.004 220);
+  --background: oklch(0.983 0.007 190);
   --foreground: oklch(0.24 0.025 235);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.025 235);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.025 235);
-  --muted: oklch(0.958 0.007 220);
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.955 0.013 191);
   --muted-foreground: oklch(0.47 0.02 232);
-  --border: oklch(0.905 0.008 222);
+  --border: oklch(0.9 0.014 192);
   --input: oklch(0.64 0.02 222);
+  --summary: oklch(0.952 0.022 253);
+  --assistant: oklch(0.912 0.038 248);
+  --assistant-foreground: oklch(0.39 0.093 245);
+  --directory-heading: oklch(0.944 0.03 183);
+  --directory-table: oklch(0.967 0.014 185);
+  --activity: oklch(0.977 0.018 181);
 
-  /* Signage teal: actions, selection, focus. */
-  --primary: oklch(0.42 0.075 212);
-  --primary-foreground: oklch(0.99 0.004 210);
-  --secondary: oklch(0.948 0.016 208);
-  --secondary-foreground: oklch(0.33 0.06 214);
-  --accent: oklch(0.952 0.012 210);
-  --accent-foreground: oklch(0.24 0.025 235);
-  --ring: oklch(0.55 0.085 212);
+  --primary: oklch(0.405 0.081 198);
+  --primary-foreground: #fff;
+  --secondary: oklch(0.932 0.031 181);
+  --secondary-foreground: oklch(0.33 0.062 196);
+  --accent: oklch(0.945 0.022 182);
+  --accent-foreground: var(--foreground);
+  --ring: oklch(0.54 0.094 195);
 
   --destructive: oklch(0.52 0.17 28);
 
-  /* Rail: the signage panel. Selected item = white plaque. */
-  --sidebar: oklch(0.31 0.05 216);
+  --sidebar: oklch(0.275 0.049 210);
   --sidebar-foreground: oklch(0.975 0.008 210);
-  --sidebar-muted-foreground: oklch(0.82 0.025 212);
-  --sidebar-primary: oklch(0.985 0.004 210);
-  --sidebar-primary-foreground: oklch(0.27 0.05 216);
-  --sidebar-accent: oklch(0.37 0.055 216);
+  --sidebar-muted-foreground: oklch(0.81 0.037 195);
+  --sidebar-primary: oklch(0.901 0.055 179);
+  --sidebar-primary-foreground: oklch(0.265 0.055 198);
+  --sidebar-accent: oklch(0.353 0.056 205);
   --sidebar-accent-foreground: oklch(0.985 0.004 210);
-  --sidebar-border: oklch(0.4 0.045 216);
+  --sidebar-border: oklch(0.405 0.049 208);
   --sidebar-ring: oklch(0.985 0.004 210);
 
   /* Wayfinding yellow: citations, and nothing else. */
@@ -154,7 +162,7 @@
   --cite-mark: oklch(0.66 0.13 80);
 
   /* DRAFT plaque: prominent through fill and weight, calm through hue. */
-  --draft: oklch(0.31 0.05 216);
+  --draft: var(--sidebar);
   --draft-foreground: oklch(0.985 0.004 210);
   --draft-muted: oklch(0.94 0.018 212);
   --draft-muted-foreground: oklch(0.3 0.05 216);
@@ -174,7 +182,7 @@
   --chart-4: oklch(0.8 0.05 195);
   --chart-5: oklch(0.31 0.05 216);
   /* Plate UI's accent (editor selection), mapped to the signage teal. */
-  --brand: oklch(0.42 0.075 212);
+  --brand: var(--primary);
 }
 
 @layer base {
@@ -208,6 +216,159 @@
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
+}
+
+.clinical-sidebar :focus-visible {
+  outline-color: var(--sidebar-ring);
+}
+
+.clinical-nav-link[data-active="true"], .clinical-session-link[data-active="true"] {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+  font-weight: 700;
+}
+
+.clinical-session-link[data-active="true"] :is(.clinical-session-icon, .clinical-session-meta) {
+  color: var(--primary);
+}
+
+.clinical-session-link[data-active="true"] .clinical-session-icon {
+  background: var(--secondary);
+}
+
+.directory-heading {
+  background: var(--directory-heading);
+}
+
+.directory-width {
+  width: min(100% - 2rem, 74rem);
+  margin-inline: auto;
+}
+
+.directory-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.patient-record-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.patient-table-row:focus-within {
+  background: var(--accent);
+}
+
+.patient-table-row:hover {
+  background: var(--activity);
+}
+
+@media (min-width: 640px) {
+  .directory-width { width: min(100% - 3.5rem, 74rem); }
+}
+
+@media (min-width: 1100px) {
+  .directory-width { width: min(100% - 5rem, 74rem); }
+  .directory-grid { grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); }
+}
+
+.workspace-resize-handle > div {
+  width: 0.3125rem;
+  height: 1.75rem;
+  background-color: var(--border);
+  box-shadow: 0 0 0 1px var(--card);
+}
+
+.workspace-resize-handle:is(:hover, :focus-visible, [data-separator="active"]) > div {
+  background-color: var(--ring);
+}
+
+.panel-tabs {
+  height: 3.25rem;
+  padding-block: 0;
+  background: var(--card);
+}
+
+.workspace-tab {
+  height: 100%;
+  flex: none;
+  gap: 0.375rem;
+  padding-inline: 0.125rem;
+  border-radius: 0;
+  color: var(--muted-foreground);
+}
+
+.workspace-tab::after {
+  bottom: -1px;
+  background: var(--primary);
+}
+
+.workspace-tab[data-state="active"] {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.chat-surface {
+  background: var(--background);
+}
+
+.assistant-mark {
+  color: var(--assistant-foreground);
+  background: var(--assistant);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--assistant-foreground) 15%, transparent);
+}
+
+.action-tile {
+  color: var(--primary);
+  background: var(--secondary);
+  box-shadow: inset 0 0 0 1px rgb(8 54 64 / 12%);
+}
+
+.action-tile {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.75rem;
+}
+
+.action-tile > svg { width: 1.25rem; height: 1.25rem; }
+
+.chat-composer {
+  box-shadow: 0 2px 4px rgb(8 54 64 / 4%), 0 8px 26px rgb(8 54 64 / 7%);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.chat-composer:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgb(8 54 64 / 13%), 0 8px 26px rgb(8 54 64 / 7%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-turn { animation: subtle-arrival 200ms var(--ease-out-quart) both; }
+  .dialog-panel[data-state="open"] { animation: subtle-arrival 180ms var(--ease-out-quart) both; }
+  .dialog-panel[data-state="closed"] { animation: subtle-exit 120ms ease-in both; }
+  .recording-light { animation: recording-pulse 1.8s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinical-shell :is([data-slot="sidebar-container"], [data-slot="sidebar-gap"], [data-slot="sidebar-menu-button"]) {
+    transition: none;
+  }
+}
+
+@keyframes subtle-arrival {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtle-exit {
+  to { opacity: 0; transform: translateY(3px); }
+}
+
+@keyframes recording-pulse {
+  50% { opacity: 0.45; }
 }
 
 /*

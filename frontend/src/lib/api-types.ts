@@ -72,6 +72,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/client-assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Client Assistant
+         * @description Summarize a synthetic record or answer a question about browser-local demo sessions.
+         */
+        post: operations["client_assistant_api_client_assistant_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notes": {
         parameters: {
             query?: never;
@@ -151,6 +171,8 @@ export interface components {
         AskRequest: {
             /** Question */
             question: string;
+            /** Previous Question */
+            previous_question?: string | null;
         };
         /** AskResponse */
         AskResponse: {
@@ -196,6 +218,20 @@ export interface components {
             line_end: number;
             /** Quote */
             quote: components["schemas"]["Turn"][];
+        };
+        /** ClientAssistantRequest */
+        ClientAssistantRequest: {
+            /**
+             * Include Sample
+             * @default false
+             */
+            include_sample: boolean;
+            /** Demo Visits */
+            demo_visits?: components["schemas"]["Visit"][];
+            /** Question */
+            question?: string | null;
+            /** Previous Question */
+            previous_question?: string | null;
         };
         /** EvalItemResult */
         EvalItemResult: {
@@ -455,6 +491,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_assistant_api_client_assistant_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientAssistantRequest"];
             };
         };
         responses: {

@@ -14,6 +14,7 @@ from app.eval.runner import load_latest, run_eval
 from app.models import (
     AskRequest,
     AskResponse,
+    ClientAssistantRequest,
     EvalItemResult,
     EvalSummary,
     NoteRequest,
@@ -23,7 +24,7 @@ from app.models import (
     VisitSummary,
 )
 from app.notes import draft_note, parse_transcript
-from app.qa import answer
+from app.qa import answer, answer_from_visits
 from app.record import get_visit, load_patient, load_visits
 from app.retrieval.index import HybridIndex, get_index
 
@@ -67,7 +68,23 @@ async def ask(
     question = body.question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="Question is empty")
-    return await answer(question, index, ai, settings.not_found_threshold)
+    return await answer(question, index, ai, settings.not_found_threshold, body.previous_question)
+
+
+@router.post("/client-assistant")
+async def client_assistant(
+    body: ClientAssistantRequest, ai: Annotated[CloudflareAI, Depends(get_ai)]
+) -> AskResponse:
+    """Summarize a synthetic record or answer a question about browser-local demo sessions."""
+    sample = load_visits() if body.include_sample else []
+    record = [*sample, *body.demo_visits]
+    if len({v.id for v in record}) != len(record):
+        raise HTTPException(status_code=422, detail="Session IDs must be unique")
+    if sum(len(t.text) + len(t.speaker) for v in record for t in v.turns) > 40000:
+        raise HTTPException(
+            status_code=422, detail="This synthetic record is too long to summarize"
+        )
+    return await answer_from_visits(record, ai, body.question, body.previous_question)
 
 
 @router.post("/notes")

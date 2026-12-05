@@ -2,7 +2,7 @@
 
 A local assistant that answers questions about a patient's past visits and drafts SOAP notes from visit transcripts. Every answer and every note statement points back to the exact transcript lines it came from. When the record has no answer, it says "Not found in the record" instead of guessing.
 
-> **SYNTHETIC DATA.** The patient, the visits and the transcripts are all made up. Nothing here is real patient data, and nothing here should be given real patient data.
+> **SYNTHETIC DATA.** All patients, visits and transcripts are made up. Use synthetic data when trying the app.
 
 ![Ask view: the answer to "Why was lisinopril stopped?" with its cited transcript line lit](docs/screenshots/ask.png)
 
@@ -41,7 +41,7 @@ The full per-item results are in [`eval/results/latest.json`](eval/results/lates
 
 ![Architecture: browser, Vite proxy, FastAPI, the record, hybrid index, Q&A, draft notes and eval runner, and Cloudflare Workers AI](docs/architecture.svg)
 
-1. **Record.** One synthetic patient and six visit transcripts live in [`data/`](data). Every transcript line has a stable number, so a citation like "visit 5, lines 15 to 17" always means the same text.
+1. **Records.** The six visits for the fixed evaluation patient live in [`data/`](data). The patient directory also includes three [synthetic demo records](frontend/src/lib/demo-patients.ts) for exploring the workflow. Every transcript line has a stable number, so a citation like "visit 5, lines 15 to 17" always means the same text.
 2. **Retrieval.** Each visit is cut into overlapping four-line windows that keep their visit and line range. A question is searched two ways, with BM25 (exact words such as drug names) and with `bge-m3` embeddings (paraphrases such as "Glucophage" for metformin). The two rankings are merged with reciprocal rank fusion, and the top 20 candidates are reranked by `bge-reranker-base`. The best six go forward.
 3. **The not-found gate.** If the top reranker score is below the threshold, the app answers "Not found in the record" without calling the language model. Otherwise the model sees only the retrieved lines and may also abstain.
 4. **Citation validation.** The model returns the line ranges it used. The server keeps a citation only if every cited line was among the lines the model was shown, and it fills in the quoted text from the record itself, never from the model's output. If no valid citation survives, the answer becomes "not found".
@@ -70,6 +70,8 @@ npm run dev                        # API on :8000, web on :5173
 
 On bash, use `cp .env.example .env` for the first line. Then open <http://localhost:5173>.
 
+Open **Samira Chen** to compare ferritin results across visits, **Jordan Ellis** to trace ankle recovery, or **Mateo Laurent** to review a headache diary. Each record has suggested questions and visits you can select in **Draft note**. Mateo's **Check for MRI** question exercises the missing-information path.
+
 On startup the backend embeds the transcript windows (a few calls to Workers AI) and caches the vectors under `backend/.cache/`, so later starts are fast. Without credentials the app still loads, and the AI routes return a clear 503.
 
 Run the evaluation:
@@ -94,7 +96,7 @@ Runs are not bit-for-bit identical, so a rerun can differ slightly from the tabl
 
 - **The evaluation is small.** Twenty questions over one record. A single item moves the overall score by 5 points, so treat the numbers as a smoke test, not a benchmark.
 - **The threshold was calibrated on the same 20 questions it is scored on.** The not-found score of 1.00 is therefore optimistic; on new questions it would likely be lower.
-- **One synthetic patient.** Six visits, written for this project. Real charts are longer, messier and contradictory in ways these are not.
+- **Synthetic records.** The fixed evaluation uses one patient's six visits. The additional demo records cover three more histories with shorter transcripts.
 - **Run-to-run variance.** The overall score has been identical across runs, but citation accuracy has varied between 0.8125 and 0.875 because the citation for one item changes from run to run.
 - **Three known misses** in the committed results:
   - `q01`, the last diabetes medication change: the model abstained although the record answers it.

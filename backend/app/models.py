@@ -3,7 +3,7 @@
 import datetime as dt
 from typing import Literal, Self
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 
 class Turn(BaseModel):
@@ -59,6 +59,14 @@ class Citation(BaseModel):
 
 class AskRequest(BaseModel):
     question: str
+    previous_question: str | None = Field(default=None, max_length=2000)
+
+
+class ClientAssistantRequest(BaseModel):
+    include_sample: bool = False
+    demo_visits: list[Visit] = Field(default_factory=list, max_length=50)
+    question: str | None = Field(default=None, min_length=1, max_length=2000)
+    previous_question: str | None = Field(default=None, max_length=2000)
 
 
 class AskResponse(BaseModel):

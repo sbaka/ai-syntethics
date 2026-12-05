@@ -26,7 +26,7 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 ## Operating Context
 
 - Runs locally (`npm run dev`), FastAPI backend on :8000, Vite frontend on :5173.
-- One synthetic patient, six synthetic visit transcripts with stable line numbers.
+- Four synthetic patients with numbered visit transcripts. The fixed evaluation uses Maren Ostby's six visits.
 - Workspace layout: left rail (patient summary, visits), centre (Ask | Draft note |
   Eval), right (transcript with cited lines highlighted), footer with the honest-limits line.
 
@@ -51,6 +51,7 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 ## Evidence on Hand
 
 - `data/patient.json`, `data/visits/visit-01.json` … `visit-06.json` (synthetic).
+- `frontend/src/lib/demo-patients.ts` contains three additional synthetic histories.
 - `eval/questions.json`, `eval/results/latest.json` once a run exists.
 - No testimonials, customers or clinical validation exist; none may be implied.
 

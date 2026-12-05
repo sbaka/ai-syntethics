@@ -11,13 +11,19 @@ export const visitCache = new Map<string, Visit>()
 /** "visit-03" → "Visit 3". Falls back to the raw ID for any other shape. */
 export function visitLabel(id: string): string {
   const match = /(\d+)$/.exec(id)
-  return match ? `Visit ${Number(match[1])}` : id
+  return match ? `${id.startsWith("demo-") ? "Demo session" : "Visit"} ${Number(match[1])}` : id
 }
 
 /** Short form for tags and compact headers: "visit-03" → "V3". */
 export function visitShortLabel(id: string): string {
   const match = /(\d+)$/.exec(id)
-  return match ? `V${Number(match[1])}` : id
+  return match ? `${id.startsWith("demo-") ? "S" : "V"}${Number(match[1])}` : id
+}
+
+const sessionDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+
+export function formatDate(date: string): string {
+  return sessionDate.format(new Date(date))
 }
 
 /** Sorted line numbers as compact ranges: [13, 14, 20] → "L13–14, 20". */
