@@ -40,7 +40,6 @@ Provenance is the product: an answer is only as good as the transcript lines it 
 
 ## Brand Commitments
 
-- "SYNTHETIC DATA" appears wherever patient data shows; always visible, understated.
 - Notes are labelled "DRAFT: needs clinician review"; prominent, not alarming.
 - Not-found string, exactly: "Not found in the record".
 - Out-of-scope line, verbatim: "Not covered: access controls, audit logs, HIPAA compliance, review by
